@@ -700,5 +700,331 @@
         }
       }
     }
+  },
+  {
+    "name": "红袖读书 · 全站搜索",
+    "baseUrl": "https://www.hongxiu.com",
+    "request": {
+      "timeoutMs": 30000,
+      "headers": {
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Vistaflow/1.0"
+      }
+    },
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/search",
+            "query": {
+              "kw": "{{keyword}}",
+              "pageNum": "{{page}}"
+            }
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "title": "h4 a@text",
+              "detailUrl": {
+                "rule": "h4 a@href",
+                "asUrl": true
+              },
+              "author": ".author .name@text",
+              "cover": {
+                "rule": ".book-img-box img@src",
+                "asUrl": true
+              },
+              "summary": ".intro@text"
+            },
+            "list": ".book-img-text li:has(.book-mid-info)"
+          },
+          "update": {
+            "page": {
+              "add": [
+                "page",
+                1
+              ]
+            }
+          },
+          "open": "ui.detail"
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "title": "h1.book-title@text",
+              "cover": {
+                "rule": ".book-img img@src",
+                "asUrl": true
+              },
+              "summary": ".book-intro@text"
+            },
+            "item": "$"
+          }
+        },
+        "chapters": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "list": "#j-catalogWrap .volume a[href*='/chapter/']"
+          },
+          "open": "ui.novel.read"
+        }
+      },
+      "ui.novel.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "body": ".read-content@html"
+            },
+            "item": "$"
+          },
+          "output": {
+            "kind": "text",
+            "field": "body"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "晋江 · 墨香铜臭作品内检索",
+    "baseUrl": "https://www.jjwxc.net",
+    "request": {
+      "timeoutMs": 30000,
+      "charset": "gb18030"
+    },
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/oneauthor.php?authorid=1322620"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "title": "div@title",
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true,
+                "replacements": [
+                  {
+                    "pattern": "^http:",
+                    "replacement": "https:"
+                  }
+                ]
+              }
+            },
+            "list": "a[href*='onebook.php?novelid=']:has(div[title])"
+          },
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 30
+          },
+          "open": "ui.detail"
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "title": "h1[itemprop=name]@text"
+            },
+            "item": "$"
+          }
+        },
+        "chapters": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true,
+                "replacements": [
+                  {
+                    "pattern": "^http:",
+                    "replacement": "https:"
+                  }
+                ]
+              }
+            },
+            "list": "a[itemprop=url][href*='onebook.php'][href*='chapterid=']"
+          },
+          "open": "ui.novel.read"
+        }
+      },
+      "ui.novel.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "body": "#paragraph_comment_content@html"
+            },
+            "item": "$"
+          },
+          "output": {
+            "kind": "text",
+            "field": "body"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "UU看书 · 社区规则改写",
+    "baseUrl": "https://www.uukan.org",
+    "request": {
+      "timeoutMs": 30000,
+      "headers": {
+        "User-Agent": "Mozilla/5.0 GiYU/1.0 source-compatibility"
+      }
+    },
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/search/{{keyword}}.html"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "title": ".bookname a@text",
+              "detailUrl": {
+                "rule": ".bookname a@href",
+                "asUrl": true
+              },
+              "author": ".author:first-of-type@text",
+              "summary": ".update@text"
+            },
+            "list": ".bookbox"
+          },
+          "open": "ui.detail",
+          "vars": {
+            "keyword": {
+              "fromInput": "keyword"
+            },
+            "page": {
+              "init": 1
+            }
+          },
+          "update": {
+            "page": {
+              "add": [
+                "page",
+                1
+              ]
+            }
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "title": ".booktitle@text",
+              "cover": {
+                "rule": ".bookcover img@src",
+                "asUrl": true
+              },
+              "chaptersUrl": {
+                "rule": "{{url}}",
+                "replacements": [
+                  {
+                    "pattern": "/book/([^/]+)\\.html$",
+                    "replacement": "/chapter/$1/1.html"
+                  }
+                ]
+              }
+            },
+            "item": "$"
+          }
+        },
+        "chapters": {
+          "request": {
+            "url": "{{ui.detail.info.chaptersUrl}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "list": "#allchapter a"
+          },
+          "pagination": {
+            "nextRule": "legacy:text.下一页@href",
+            "maxPages": 30
+          },
+          "open": "ui.novel.read"
+        }
+      },
+      "ui.novel.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "body": "#content@html"
+            },
+            "item": "$"
+          },
+          "output": {
+            "kind": "text",
+            "field": "body"
+          }
+        }
+      }
+    }
   }
 ]

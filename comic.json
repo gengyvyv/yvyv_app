@@ -787,5 +787,113 @@
         }
       }
     }
+  },
+  {
+    "name": "瓜子漫画 · 社区规则改写",
+    "baseUrl": "https://www.guazimanhua.com",
+    "request": {
+      "timeoutMs": 30000,
+      "headers": {
+        "User-Agent": "Mozilla/5.0 GiYU/1.0 source-compatibility"
+      }
+    },
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/category.php",
+            "query": {
+              "keyword": "{{keyword}}",
+              "page": "{{page}}"
+            }
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "title": "h3@text",
+              "detailUrl": {
+                "rule": "h3 a@href",
+                "asUrl": true
+              },
+              "cover": {
+                "rule": "img.cover@src",
+                "asUrl": true
+              }
+            },
+            "list": "article.card"
+          },
+          "open": "ui.detail",
+          "vars": {
+            "keyword": {
+              "fromInput": "keyword"
+            },
+            "page": {
+              "init": 1
+            }
+          },
+          "update": {
+            "page": {
+              "add": [
+                "page",
+                1
+              ]
+            }
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "title": "#cinema-title@text"
+            },
+            "item": "$"
+          }
+        },
+        "chapters": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "list": ".all-chapter-grid a[href*='chapter.php']"
+          },
+          "order": "reverse",
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "list": ".reader-images img.reading-image[src]"
+          }
+        }
+      }
+    }
   }
 ]
