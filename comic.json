@@ -1,0 +1,791 @@
+[
+  {
+    "name": "xkcd · native catalog",
+    "baseUrl": "https://xkcd.com",
+    "request": {
+      "timeoutMs": 30000
+    },
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/archive/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "title": "@text",
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "list": "#middleContainer a[href~=^/[0-9]+/$]"
+          },
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 30
+          },
+          "open": "ui.detail"
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "title": "#ctitle@text"
+            },
+            "item": "$"
+          }
+        },
+        "chapters": {
+          "request": {
+            "url": "/archive/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "list": "#middleContainer a[href~=^/[0-9]+/$]"
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "list": "#comic img"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Pepper&Carrot · native catalog",
+    "baseUrl": "https://www.peppercarrot.com",
+    "request": {
+      "timeoutMs": 30000
+    },
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/en/webcomics/peppercarrot.html"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "title": "figcaption a@text",
+              "detailUrl": {
+                "rule": "figcaption a@href",
+                "asUrl": true
+              },
+              "cover": {
+                "rule": "img@src",
+                "asUrl": true
+              }
+            },
+            "list": "figure.thumbnail"
+          },
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 30
+          },
+          "open": "ui.detail"
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "title": "meta[property=og:title]@content"
+            },
+            "item": "$"
+          }
+        },
+        "chapters": {
+          "request": {
+            "url": "/en/webcomics/peppercarrot.html"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "list": "figure.thumbnail figcaption a"
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "list": ".webcomic-page img[title^='Page ']"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "快看漫画",
+    "baseUrl": "https://m.kuaikanmanhua.com",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "vars": {
+            "keyword": {
+              "fromInput": "keyword"
+            },
+            "urlKeyword": {
+              "urlEncode": "keyword",
+              "charset": "UTF-8"
+            },
+            "page": {
+              "init": 1
+            }
+          },
+          "request": {
+            "url": "https://m.kuaikanmanhua.com/search/mini/topic/title_and_author?page={{page}}&size=24&q={{urlKeyword}}",
+            "method": "GET"
+          },
+          "response": {
+            "format": "json",
+            "engine": "jsonpath",
+            "fields": {
+              "title": {
+                "first": [
+                  "$.title.text",
+                  "$.title"
+                ]
+              },
+              "detailUrl": {
+                "first": [
+                  {
+                    "rule": "$.id",
+                    "asUrl": true,
+                    "regex": "^([A-Za-z0-9_-]+)$",
+                    "replacements": [
+                      {
+                        "pattern": "^([A-Za-z0-9_-]+)$",
+                        "replacement": "https://m.kuaikanmanhua.com/mobile/$1/list/"
+                      }
+                    ]
+                  },
+                  {
+                    "rule": "$.topic_id",
+                    "asUrl": true,
+                    "regex": "^([A-Za-z0-9_-]+)$",
+                    "replacements": [
+                      {
+                        "pattern": "^([A-Za-z0-9_-]+)$",
+                        "replacement": "https://m.kuaikanmanhua.com/mobile/$1/list/"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "cover": {
+                "first": [
+                  {
+                    "rule": "$.vertical_image_url",
+                    "asUrl": true
+                  },
+                  {
+                    "rule": "$.image_url",
+                    "asUrl": true
+                  },
+                  {
+                    "rule": "$.cover_image_info.images[*].url",
+                    "asUrl": true
+                  }
+                ]
+              },
+              "author": "$.author_name",
+              "summary": "description",
+              "category": {
+                "first": [
+                  "$.category",
+                  "$.recommend_tag[1].title"
+                ]
+              },
+              "latestSectionTitle": "$.latest_comic_title"
+            },
+            "list": "$.data.topics[*]||$.data.topics||$.data.cards[*]||$.data.cards||$.hits.topicMessageList[*]||$.hits.topicMessageList||$.hits[*]||$.hits",
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "update": {
+            "page": {
+              "add": [
+                "page",
+                1
+              ]
+            }
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}",
+            "method": "GET"
+          },
+          "response": {
+            "format": "json",
+            "engine": "jsonpath",
+            "fields": {
+              "title": "$.data[0].topicInfo.title",
+              "author": "$.data[*].topicInfo.user.nickname",
+              "cover": {
+                "rule": "$.data[0].topicInfo.vertical_image_url",
+                "asUrl": true
+              },
+              "summary": "$.data[0].topicInfo.description",
+              "category": "$.data[0].topicInfo.tags",
+              "latestSectionTitle": {
+                "rule": "$.data[0].topicInfo.update_status",
+                "replacements": [
+                  {
+                    "pattern": "^.*?已更",
+                    "replacement": ""
+                  }
+                ]
+              }
+            },
+            "item": "$",
+            "document": {
+              "selector": "script",
+              "syntax": "literal",
+              "assignment": "window.__NUXT__"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "json",
+            "engine": "jsonpath",
+            "fields": {
+              "title": "$.title",
+              "url": {
+                "rule": "$.id",
+                "asUrl": true,
+                "regex": "^([A-Za-z0-9_-]+)$",
+                "replacements": [
+                  {
+                    "pattern": "^([A-Za-z0-9_-]+)$",
+                    "replacement": "https://m.kuaikanmanhua.com/mobile/comics/$1"
+                  }
+                ]
+              },
+              "updateTime": "$.updated_at",
+              "free": "$.is_free"
+            },
+            "list": "$.data[*].comicList[*]",
+            "where": {
+              "free": true
+            },
+            "document": {
+              "selector": "script",
+              "syntax": "literal",
+              "assignment": "window.__NUXT__"
+            },
+            "requiredFields": [
+              "title",
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}",
+            "method": "GET"
+          },
+          "response": {
+            "format": "json",
+            "engine": "jsonpath",
+            "document": {
+              "selector": "script",
+              "syntax": "literal",
+              "assignment": "window.__NUXT__",
+              "requiredFlags": {
+                "$.data[0].comicInfo.is_free": true,
+                "$.data[0].comicInfo.locked": false,
+                "$.data[0].comicInfo.need_vip": false,
+                "$.data[0].comicInfo.is_pay_comic": false,
+                "$.data[0].comicInfo.is_ip_block": false
+              }
+            },
+            "list": "$.data[0].comicInfo.images[*]",
+            "fields": {
+              "url": {
+                "rule": "$",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          }
+        }
+      }
+    },
+    "request": {
+      "headers": {
+        "User-Agent": "Mozilla/5.0 (Linux; Android 10; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/78.0.3904.108 Mobile Safari/537.36 SearchCraft/3.6.5 (Baidu; P1 9.0)"
+      }
+    },
+    "_compatibility": {
+      "format": "legado-declarative",
+      "originalSourceUrl": "https://m.kuaikanmanhua.com#未月十八发现",
+      "originalName": "快看漫画",
+      "lastUpdateTime": "1765998216314",
+      "sourcePage": "",
+      "publisher": "",
+      "ignoredMetadataFields": [
+        "bookSourceGroup",
+        "customOrder",
+        "enabled",
+        "respondTime (historical source measurement)",
+        "weight"
+      ],
+      "omittedOptionalFields": [
+        "enabledCookieJar",
+        "enabledExplore",
+        "exploreUrl",
+        "ruleExplore",
+        "ruleToc.updateTime formatting"
+      ],
+      "fieldAudit": "nonempty-unmapped-fields-rejected",
+      "unsupportedCapabilities": [
+        "javascript",
+        "login",
+        "explore",
+        "advancedRequestOptions"
+      ]
+    }
+  },
+  {
+    "name": "腾讯动漫 · 原生免费样本",
+    "baseUrl": "https://ac.qq.com",
+    "request": {
+      "timeoutMs": 30000,
+      "headers": {
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Vistaflow/1.0"
+      }
+    },
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/Comic/searchList/search/{{keyword}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "title": "a.mod_book_cover@title",
+              "detailUrl": {
+                "rule": "a.mod_book_cover@href",
+                "asUrl": true
+              },
+              "cover": {
+                "first": [
+                  {
+                    "rule": "a.mod_book_cover img@data-original",
+                    "asUrl": true
+                  },
+                  {
+                    "rule": "a.mod_book_cover img@src",
+                    "asUrl": true
+                  }
+                ]
+              }
+            },
+            "list": "ul.mod_book_list > li"
+          },
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 30
+          },
+          "open": "ui.detail"
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "title": ".works-intro-title strong@text"
+            },
+            "item": "$"
+          }
+        },
+        "chapters": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "list": "#chapter .works-chapter-item a[href*='/ComicView/index/id/']"
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}",
+            "webView": {
+              "enabled": true,
+              "wait": {
+                "until": "selector",
+                "selector": "#comicContain img[data-pid]",
+                "timeoutMs": 20000
+              },
+              "trigger": {
+                "type": "reveal",
+                "selector": "#comicContain img[data-pid]",
+                "delayMs": 350,
+                "maxRounds": 200
+              }
+            },
+            "timeoutMs": 90000
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "list": "#comicContain img[data-pid][src*='manhua.acimg.cn']"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "快看漫画 · 原生免费章节",
+    "baseUrl": "https://www.kuaikanmanhua.com",
+    "request": {
+      "timeoutMs": 30000
+    },
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/sou/{{keyword}}/"
+          },
+          "response": {
+            "format": "json",
+            "engine": "jsonpath",
+            "fields": {
+              "title": "$.title",
+              "detailUrl": {
+                "rule": "$.id",
+                "asUrl": true,
+                "replacements": [
+                  {
+                    "pattern": "^([0-9]+)(?:\\.0)?$",
+                    "replacement": "/web/topic/$1"
+                  }
+                ]
+              },
+              "cover": {
+                "first": [
+                  {
+                    "rule": "$.vertical_image_url",
+                    "asUrl": true
+                  },
+                  {
+                    "rule": "$.cover_image_url",
+                    "asUrl": true
+                  }
+                ]
+              },
+              "author": "$.user.nickname",
+              "summary": "$.description"
+            },
+            "list": "$.data[0].originData.topics.hit[*]",
+            "document": {
+              "selector": "script",
+              "assignment": "window.__NUXT__",
+              "syntax": "literal"
+            }
+          },
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 30
+          },
+          "open": "ui.detail"
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "json",
+            "engine": "jsonpath",
+            "fields": {
+              "title": "$.data[0].res.data.topic_info.title"
+            },
+            "item": "$",
+            "document": {
+              "selector": "script",
+              "assignment": "window.__NUXT__",
+              "syntax": "literal"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "json",
+            "engine": "jsonpath",
+            "fields": {
+              "title": "$.title",
+              "url": {
+                "rule": "$.id",
+                "asUrl": true,
+                "replacements": [
+                  {
+                    "pattern": "^([0-9]+)(?:\\.0)?$",
+                    "replacement": "/webs/comic-next/$1"
+                  }
+                ]
+              },
+              "free": "$.is_free",
+              "paid": "$.is_pay_comic",
+              "locked": "$.locked"
+            },
+            "list": "$.data[0].res.data.topic_info.comics[*]",
+            "document": {
+              "selector": "script",
+              "assignment": "window.__NUXT__",
+              "syntax": "literal"
+            },
+            "where": {
+              "free": true,
+              "paid": false,
+              "locked": false
+            }
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "json",
+            "engine": "jsonpath",
+            "fields": {
+              "url": {
+                "first": [
+                  {
+                    "rule": "$.url1280",
+                    "asUrl": true
+                  },
+                  {
+                    "rule": "$.url",
+                    "asUrl": true
+                  }
+                ]
+              }
+            },
+            "list": "$.data[0].res.data.comic_info.comic_images[*]",
+            "document": {
+              "selector": "script",
+              "assignment": "window.__NUXT__",
+              "syntax": "literal"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "咚漫漫画 · 全站搜索",
+    "baseUrl": "https://www.dongmanmanhua.cn",
+    "request": {
+      "timeoutMs": 30000,
+      "headers": {
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Vistaflow/1.0"
+      }
+    },
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/search",
+            "query": {
+              "keyword": "{{keyword}}"
+            }
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "title": ".subj@text",
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              },
+              "cover": {
+                "rule": "img@src",
+                "asUrl": true
+              },
+              "author": ".author@text"
+            },
+            "list": ".card_wrap.search .card_lst > li > a"
+          },
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 30
+          },
+          "open": "ui.detail"
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "title": "h1.subj,h2.subj@text",
+              "summary": ".summary@text"
+            },
+            "item": "$"
+          }
+        },
+        "chapters": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "title": ".subj@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "list": "#_listUl > li > a"
+          },
+          "pagination": {
+            "nextRule": ".paginate a:has(span.on) + a@href",
+            "maxPages": 100
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "url": {
+                "rule": "@data-url",
+                "asUrl": true
+              }
+            },
+            "list": "#_imageList img[data-url]:not([data-url*='/image/guide/'])"
+          }
+        }
+      }
+    }
+  }
+]

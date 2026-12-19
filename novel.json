@@ -1,0 +1,704 @@
+[
+  {
+    "name": "Library of Congress · Æsop for Children",
+    "baseUrl": "https://read.gov",
+    "request": {
+      "timeoutMs": 18000
+    },
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/aesop/001.html"
+          },
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          },
+          "response": {
+            "list": "ul.toc > li > a",
+            "fields": {
+              "title": "@text",
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail"
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "item": "$",
+            "fields": {
+              "title": "#page > h1@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "list": "#page > h1",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "join": [
+                  "{{url}}"
+                ]
+              }
+            },
+            "requiredFields": [
+              "title",
+              "url"
+            ]
+          },
+          "open": "ui.novel.read"
+        }
+      },
+      "ui.novel.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "item": "$",
+            "fields": {
+              "body": "#page > p, #page > blockquote@allHtml"
+            }
+          },
+          "output": {
+            "kind": "text",
+            "field": "body"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "逐浪小说",
+    "baseUrl": "https://www.zhulang.com",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "vars": {
+            "keyword": {
+              "fromInput": "keyword"
+            },
+            "urlKeyword": {
+              "urlEncode": "keyword",
+              "charset": "UTF-8"
+            }
+          },
+          "request": {
+            "url": "https://m.zhulang.com/search/index.html?k={{urlKeyword}}",
+            "method": "GET"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "title": "h3@text",
+              "detailUrl": {
+                "rule": "a@href",
+                "asUrl": true
+              },
+              "cover": {
+                "rule": "img@data-src",
+                "asUrl": true
+              },
+              "author": "h4@text"
+            },
+            "list": "legacy:id.ret-list@li",
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail"
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}",
+            "method": "GET"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "title": {
+                "first": [
+                  "legacy:tag.h3.0@text",
+                  "meta[property='og:novel:book_name']@content"
+                ]
+              },
+              "author": {
+                "first": [
+                  "legacy:class.yellow@text",
+                  "meta[property='og:novel:author']@content"
+                ]
+              },
+              "cover": {
+                "rule": "legacy:class.bk-info@img@data-src",
+                "asUrl": true
+              },
+              "summary": "legacy:id.bk-brief@p@text",
+              "chaptersUrl": {
+                "rule": "legacy:text.开始阅读@href",
+                "asUrl": true
+              }
+            },
+            "item": "$"
+          }
+        },
+        "chapters": {
+          "request": {
+            "url": "{{ui.detail.info.chaptersUrl}}",
+            "method": "GET"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "list": "legacy:class.idx-ol@a",
+            "requiredFields": [
+              "title",
+              "url"
+            ]
+          },
+          "open": "ui.novel.read",
+          "pagination": {
+            "maxPages": 30,
+            "nextRule": "option@value",
+            "followLinksDirectly": true
+          }
+        }
+      },
+      "ui.novel.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}",
+            "method": "GET"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "body": "legacy:class.rd-txt@p@allText"
+            },
+            "item": "$"
+          },
+          "output": {
+            "kind": "text",
+            "field": "body"
+          }
+        }
+      }
+    },
+    "_compatibility": {
+      "format": "legado-declarative",
+      "originalSourceUrl": "https://www.zhulang.com#🎃",
+      "originalName": "逐浪小说🎃",
+      "lastUpdateTime": "0",
+      "sourcePage": "",
+      "publisher": "",
+      "ignoredMetadataFields": [
+        "customOrder",
+        "enabled",
+        "respondTime (historical source measurement)",
+        "weight"
+      ],
+      "omittedOptionalFields": [
+        "enabledCookieJar",
+        "enabledExplore",
+        "ruleExplore"
+      ],
+      "fieldAudit": "nonempty-unmapped-fields-rejected",
+      "unsupportedCapabilities": [
+        "javascript",
+        "login",
+        "explore",
+        "advancedRequestOptions"
+      ]
+    }
+  },
+  {
+    "name": "潇湘书院 · 全站搜索",
+    "baseUrl": "https://www.xxsy.net",
+    "request": {
+      "timeoutMs": 30000,
+      "headers": {
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Vistaflow/1.0"
+      }
+    },
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/search/{{keyword}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "title": "h4 > a@text",
+              "detailUrl": {
+                "rule": "h4 > a@href",
+                "asUrl": true
+              },
+              "author": ".subtitle > a:first-child@text",
+              "cover": {
+                "rule": "img@src",
+                "asUrl": true
+              },
+              "summary": ".detail@text"
+            },
+            "list": ".result-list > ul > li"
+          },
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 30
+          },
+          "open": "ui.detail"
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "title": "h1@text",
+              "chaptersUrl": {
+                "rule": "a[href*='/chapterlist/']@href",
+                "asUrl": true
+              }
+            },
+            "item": "$"
+          }
+        },
+        "chapters": {
+          "request": {
+            "url": "{{ui.detail.info.chaptersUrl}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "title": "@title",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "list": "a[href*='/chapter/'][title]"
+          },
+          "open": "ui.novel.read"
+        }
+      },
+      "ui.novel.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "body": "main#content@html"
+            },
+            "item": "$"
+          },
+          "output": {
+            "kind": "text",
+            "field": "body"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "青空文庫 · 夏目漱石",
+    "baseUrl": "https://www.aozora.gr.jp",
+    "request": {
+      "timeoutMs": 12000
+    },
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/index_pages/person148.html"
+          },
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          },
+          "response": {
+            "list": "li > a[href^='../cards/000148/card'][href$='.html']",
+            "fields": {
+              "title": "@text",
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail"
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "list": "a[href^='./files/']:matchesOwn(^いますぐXHTML版で読む$)",
+            "fields": {
+              "title": "{{ui.detail.info.title}}",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "url"
+            ]
+          },
+          "open": "ui.novel.read"
+        }
+      },
+      "ui.novel.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "item": "$",
+            "fields": {
+              "body": ".main_text@html"
+            }
+          },
+          "output": {
+            "kind": "text",
+            "field": "body"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Hans Christian Andersen Centre · English tales",
+    "baseUrl": "https://andersen.sdu.dk",
+    "request": {
+      "timeoutMs": 18000
+    },
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/vaerk/hersholt/index_e.html"
+          },
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          },
+          "response": {
+            "list": "#hersholtliste li > a[href$=_e.html]",
+            "fields": {
+              "title": "@text",
+              "detailUrl": {
+                "rule": "@href",
+                "replacements": [
+                  {
+                    "pattern": "^https?://(?:www\\.)?andersen\\.sdu\\.dk(?=/)",
+                    "replacement": "https://andersen.sdu.dk"
+                  }
+                ],
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail"
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "item": "$",
+            "fields": {
+              "title": "#content > h2@ownText"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "list": "#content > h2",
+            "fields": {
+              "title": "@ownText",
+              "url": {
+                "join": [
+                  "{{url}}"
+                ]
+              }
+            },
+            "requiredFields": [
+              "title",
+              "url"
+            ]
+          },
+          "open": "ui.novel.read"
+        }
+      },
+      "ui.novel.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "item": "$",
+            "fields": {
+              "body": "#content > .tekst@html"
+            }
+          },
+          "output": {
+            "kind": "text",
+            "field": "body"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Grimm Stories · English fairy-tale index",
+    "baseUrl": "https://www.grimmstories.com",
+    "request": {
+      "timeoutMs": 18000
+    },
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/en/grimm_fairy-tales/list"
+          },
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          },
+          "response": {
+            "list": "h3.list > a",
+            "fields": {
+              "title": "@text",
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail"
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "item": "$",
+            "fields": {
+              "title": "#plainText > h2.title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "list": "$",
+            "fields": {
+              "title": "#plainText > h2.title@text",
+              "url": {
+                "rule": "link[rel=canonical]@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "url"
+            ]
+          },
+          "open": "ui.novel.read"
+        }
+      },
+      "ui.novel.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "item": "$",
+            "fields": {
+              "body": "#plainText [itemprop=text] > .s@allHtml"
+            }
+          },
+          "output": {
+            "kind": "text",
+            "field": "body"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "17K · 推荐榜公开章节",
+    "baseUrl": "https://www.17k.com",
+    "request": {
+      "timeoutMs": 12000
+    },
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/top/refactor/top100/14_recommend/14_recommend_top_100_pc.html"
+          },
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 10
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".Top100 .TYPE[style*=block] > .BOX[style*=block] a[href*=/book/][title]",
+            "fields": {
+              "title": "@title",
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            }
+          },
+          "open": "ui.detail"
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "title": ".Info h1@text",
+              "chaptersUrl": {
+                "rule": ".Info h1 a@href",
+                "asUrl": true
+              }
+            },
+            "item": "$"
+          }
+        },
+        "chapters": {
+          "request": {
+            "url": "{{ui.detail.info.chaptersUrl}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "title": ".ellipsis@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "list": "dl.Volume + dl.Volume a[href*=/chapter/]"
+          },
+          "open": "ui.novel.read"
+        }
+      },
+      "ui.novel.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "body": ".readAreaBox .p@html"
+            },
+            "item": "$"
+          },
+          "output": {
+            "kind": "text",
+            "field": "body"
+          }
+        }
+      }
+    }
+  }
+]
