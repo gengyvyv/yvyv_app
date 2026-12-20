@@ -2,6 +2,23 @@
 
 在 GiYU 中按内容类型创建分组，导入对应 JSON，或将下表的原始链接添加为同类型订阅。预览时跳过已有的内置来源。启用后，搜索词会发送给相应站点。
 
+## 实测扩展包（298 条）
+
+2026-12-21 整理。以下各包和原精选包按同类型站点主机名去重，可单独订阅。已导入转换包的用户请在预览时跳过重复站点。建议先启用少量来源，避免将搜索词发给大量第三方。站点可能含成人内容，未逐条分级。
+
+| 订阅链接 | 类型 | 数量 | 检索范围和注意事项 |
+|---|---|---:|---|
+| [影视采集](https://raw.githubusercontent.com/gengyvyv/yvyv_app/main/verified/video.json) | 视频 | 10 | 支持片名搜索，优先试「西游记」。不同接口的片库可能重叠。 |
+| [动画和剧集](https://raw.githubusercontent.com/gengyvyv/yvyv_app/main/verified/series.json) | 视频 | 5 | 含 Caminandes、A Voz Roubada、蓝熊船长、睡魔和 Flirt English。 |
+| [PeerTube 公开系列](https://raw.githubusercontent.com/gengyvyv/yvyv_app/main/verified/peertube.json) | 视频 | 123 | 按站内播放列表名称检索，以教育、技术和创作内容为主。 |
+| [漫画](https://raw.githubusercontent.com/gengyvyv/yvyv_app/main/verified/comic.json) | 漫画 | 60 | 含泰拉记事社、Bug Martini 及多语种连载。部分站点只检索特定专栏。 |
+| [小说](https://raw.githubusercontent.com/gengyvyv/yvyv_app/main/verified/novel.json) | 小说 | 44 | 含古诗集、国学梦、虚阁网和网络文学站点。部分站点可能含成人内容。 |
+| [小说（含 HTTP）](https://raw.githubusercontent.com/gengyvyv/yvyv_app/main/verified/novel-http.json) | 小说 | 56 | 这些规则含明文 HTTP 地址，搜索词或阅读请求可能泄露。按需单独启用。 |
+
+[查看每个站点的示例搜索词](verified/README.md)。PeerTube 分包只搜本站的播放列表，建议按示例词选站。泰拉记事社需客户端支持 `numberedImageMetadata` 和 `rowNumber`。少数小说规则使用文本处理脚本。
+
+抽查依据为 2026-12-20 的本地验收记录及 12 月 21 日的新增测试。视频在 Android 模拟器上检查首集、拖动后和切换第二集的画面帧、音频及进度。阅读规则检查正文或漫画图片解码，古诗集抽查《西游记》前两回，Bug Martini 抽查一篇。抽查结果受网络、地区和站点变化影响，不保证所有内容始终可用。仅在有权访问时使用。
+
 ## 文件转换包（811 条）
 
 按转换报告中的成功输出收录，不要求逐站真机通过。请新建独立分组按需导入，不建议一次启用所有来源。部分来源使用 HTTP，搜索词可能明文传输；部分配置带文本处理脚本。网站变更、登录要求、规则能力和请求头脱敏都可能影响使用。

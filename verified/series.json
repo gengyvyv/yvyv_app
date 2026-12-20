@@ -1,0 +1,588 @@
+[
+  {
+    "name": "Blender Studio · Caminandes 动画系列",
+    "baseUrl": "https://video.blender.org",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/api/v1/search/video-playlists",
+            "query": {
+              "search": "{{keyword}}",
+              "count": "15",
+              "filter": "local"
+            }
+          },
+          "response": {
+            "format": "json",
+            "engine": "jsonpath",
+            "list": "$.data[*]",
+            "fields": {
+              "title": "$.displayName",
+              "detailUrl": {
+                "rule": "$.uuid",
+                "regex": "^([0-9a-fA-F-]{36})$",
+                "replacements": [
+                  {
+                    "pattern": "^(.+)$",
+                    "replacement": "/api/v1/video-playlists/$1/videos?count=50"
+                  }
+                ],
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail"
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "json",
+            "engine": "jsonpath",
+            "item": "$.data[0]",
+            "fields": {
+              "title": "$.video.name"
+            }
+          }
+        },
+        "episodes": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "json",
+            "engine": "jsonpath",
+            "list": "$.data[*]",
+            "fields": {
+              "title": {
+                "rule": "$.video.name",
+                "regex": "^(\"?Caminandes [0-9]+: .+)$"
+              },
+              "url": {
+                "rule": "$.video.uuid",
+                "regex": "^([0-9a-fA-F-]{36})$",
+                "replacements": [
+                  {
+                    "pattern": "^(.+)$",
+                    "replacement": "/api/v1/videos/$1"
+                  }
+                ],
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "url"
+            ]
+          },
+          "open": "ui.video.play"
+        }
+      },
+      "ui.video.play": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "json",
+            "engine": "jsonpath",
+            "item": "$",
+            "fields": {
+              "url": {
+                "first": [
+                  {
+                    "rule": "$.files[2].fileUrl",
+                    "regex": "^(https://video\\.blender\\.org/[^?#]+\\.mp4)$",
+                    "asUrl": true
+                  },
+                  {
+                    "rule": "$.files[1].fileUrl",
+                    "regex": "^(https://video\\.blender\\.org/[^?#]+\\.mp4)$",
+                    "asUrl": true
+                  },
+                  {
+                    "rule": "$.files[0].fileUrl",
+                    "regex": "^(https://video\\.blender\\.org/[^?#]+\\.mp4)$",
+                    "asUrl": true
+                  }
+                ]
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "output": {
+            "kind": "media",
+            "field": "url",
+            "mimeType": "video/mp4"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "AITV HULO · A Voz Roubada 第一季",
+    "baseUrl": "https://aitv.hulo.site",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/api/v1/search/video-playlists",
+            "query": {
+              "search": "{{keyword}}",
+              "count": "15",
+              "filter": "local"
+            }
+          },
+          "response": {
+            "format": "json",
+            "engine": "jsonpath",
+            "list": "$.data[*]",
+            "fields": {
+              "title": "$.displayName",
+              "detailUrl": {
+                "rule": "$.uuid",
+                "regex": "^(4cb339d5-f972-4139-b757-5a53559cd41e)$",
+                "replacements": [
+                  {
+                    "pattern": "^(.+)$",
+                    "replacement": "/api/v1/video-playlists/$1/videos?count=50"
+                  }
+                ],
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail"
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "json",
+            "engine": "jsonpath",
+            "item": "$.data[0]",
+            "fields": {
+              "title": "$.video.name"
+            }
+          }
+        },
+        "episodes": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "json",
+            "engine": "jsonpath",
+            "list": "$.data[*]",
+            "fields": {
+              "title": {
+                "rule": "$.video.name",
+                "regex": "^(A VOZ ROUBADA T1 \\| EP [0-9]+: .+)$"
+              },
+              "url": {
+                "rule": "$.video.uuid",
+                "regex": "^([0-9a-fA-F-]{36})$",
+                "replacements": [
+                  {
+                    "pattern": "^(.+)$",
+                    "replacement": "/api/v1/videos/$1"
+                  }
+                ],
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "url"
+            ]
+          },
+          "open": "ui.video.play"
+        }
+      },
+      "ui.video.play": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "json",
+            "engine": "jsonpath",
+            "item": "$",
+            "fields": {
+              "url": {
+                "rule": "$.files[0].fileUrl",
+                "regex": "^(https://pub-d69e43fe2c10437d89809808a9cab415\\.r2\\.dev/[^?#]+\\.mp4)$",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "output": {
+            "kind": "media",
+            "field": "url",
+            "mimeType": "video/mp4"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "WDR · Käpt'n Blaubär",
+    "baseUrl": "https://www.wdrmaus.de",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/filme/lachgeschichten/index.php5?filter=alle"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a[href$=/kaeptn_blaubaer_bumerang.php5]:has(span)",
+            "fields": {
+              "title": {
+                "rule": "span@text",
+                "regex": "^(Käpt'n Blaubär):"
+              },
+              "detailUrl": {
+                "rule": "@href",
+                "replacements": [
+                  {
+                    "pattern": "^.+$",
+                    "replacement": "/filme/lachgeschichten/index.php5?filter=alle"
+                  }
+                ],
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "fields": {
+              "title": {
+                "rule": "a[href$=/kaeptn_blaubaer_bumerang.php5]:has(span) span@text",
+                "regex": "^(Käpt'n Blaubär):"
+              }
+            }
+          }
+        },
+        "episodes": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a[href$=/kaeptn_blaubaer_bumerang.php5]:has(span),a[href$=/kaeptn_blaubaer_fertiggericht.php5]:has(span),a[href$=/kaeptn_blaubaer_super_hein.php5]:has(span)",
+            "fields": {
+              "title": "span@text",
+              "url": {
+                "rule": "@href",
+                "replacements": [
+                  {
+                    "pattern": "^.*/kaeptn_blaubaer_bumerang[.]php5$",
+                    "replacement": "https://deviceids-medp.wdr.de/ondemand/138/1384440.js"
+                  },
+                  {
+                    "pattern": "^.*/kaeptn_blaubaer_fertiggericht[.]php5$",
+                    "replacement": "https://deviceids-medp.wdr.de/ondemand/146/1461345.js"
+                  },
+                  {
+                    "pattern": "^.*/kaeptn_blaubaer_super_hein[.]php5$",
+                    "replacement": "https://deviceids-medp.wdr.de/ondemand/137/1376182.js"
+                  }
+                ],
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "url"
+            ]
+          },
+          "open": "ui.video.play"
+        }
+      },
+      "ui.video.play": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "body",
+            "fields": {
+              "url": {
+                "rule": "@text",
+                "regex": "\"dflt\":\\{\"videoURL\":\"(//wdradaptiv-vh[.]akamaihd[.]net/i/medp/ondemand/weltweit/fsk0/[0-9/,_.a-z]+/master[.]m3u8)\"",
+                "replacements": [
+                  {
+                    "pattern": "^//",
+                    "replacement": "https://"
+                  }
+                ],
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "output": {
+            "kind": "media",
+            "field": "url",
+            "mimeType": "application/x-mpegURL"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "rbb · Unser Sandmännchen",
+    "baseUrl": "https://www.sandmann.de",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/videos/"
+          },
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "html",
+            "fields": {
+              "title": {
+                "rule": "title@text",
+                "regex": "(Unser Sandmännchen)"
+              },
+              "detailUrl": {
+                "rule": "a[href=/videos/]@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail"
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "html",
+            "fields": {
+              "title": {
+                "rule": "title@text",
+                "regex": "(Unser Sandmännchen)"
+              }
+            }
+          }
+        },
+        "episodes": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "article.doctypevideo:has(div.video[data-jsb]):has(h3:contains(Unser Sandmännchen)):not(:contains(Gebärdensprache)):not(:contains(Audiodeskription))",
+            "fields": {
+              "title": {
+                "rule": "h3@text",
+                "regex": "^(.+ [|] Unser Sandmännchen [|] [0-9]{2}[.][0-9]{2}[.][0-9]{4})$"
+              },
+              "url": {
+                "rule": "div.video[data-jsb]@data-jsb",
+                "regex": "\"media\":\"(/videos/index/[^\"?]+[.]jsn)\"",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "url"
+            ]
+          },
+          "open": "ui.video.play"
+        }
+      },
+      "ui.video.play": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "json",
+            "engine": "jsonpath",
+            "item": "$",
+            "fields": {
+              "url": {
+                "rule": "$._mediaArray[0]._mediaStreamArray[1]._stream",
+                "regex": "^(https://rbb-progressive[.]ard-mcdn[.]de/content/[^?#]+[.]mp4)$",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "output": {
+            "kind": "media",
+            "field": "url",
+            "mimeType": "video/mp4"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Planet Schule · Flirt English 2 教育情景剧",
+    "baseUrl": "https://www.planet-schule.de",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/schwerpunkt/flirt-english/index.html"
+          },
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a[href=/schwerpunkt/flirt-english/index.html]:has(span[itemprop=name])",
+            "fields": {
+              "title": "span@text",
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail"
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "html",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "episodes": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a[href^=/schwerpunkt/flirt-english/][href$=-film-100.html]:has(span.headline:contains(Folge))",
+            "fields": {
+              "title": "span.headline@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "url"
+            ]
+          },
+          "open": "ui.video.play"
+        }
+      },
+      "ui.video.play": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "html",
+            "fields": {
+              "url": {
+                "rule": "video source[data-quality=2]@src",
+                "regex": "^(https://pdodswr-a[.]akamaihd[.]net/planet-schule/flirt-english-2-staffel-folge-[0-9]+-[a-z0-9-]+[.]l[.]mp4)$",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "output": {
+            "kind": "media",
+            "field": "url",
+            "mimeType": "video/mp4"
+          }
+        }
+      }
+    }
+  }
+]

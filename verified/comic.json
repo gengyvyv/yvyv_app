@@ -1,0 +1,6393 @@
+[
+  {
+    "name": "Bug Martini · 单篇漫画",
+    "baseUrl": "https://www.bugmartini.com",
+    "request": {
+      "timeoutMs": 30000
+    },
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/archives/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "title": "@text",
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "list": "td.archive-title a[href*=/comic/]"
+          },
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 30
+          },
+          "open": "ui.detail"
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "title": "h2.post-title@text"
+            },
+            "item": "$"
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "join": [
+                  "{{url}}"
+                ]
+              }
+            },
+            "list": "h2.post-title"
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "list": "#comic img"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "MangaRead",
+    "baseUrl": "https://www.mangaread.org",
+    "request": {
+      "headers": {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+      }
+    },
+    "pages": {
+      "ui.search": {
+        "list": {
+          "vars": {
+            "keyword": {
+              "fromInput": "keyword"
+            },
+            "urlKeyword": {
+              "urlEncode": "keyword",
+              "charset": "UTF-8"
+            }
+          },
+          "request": {
+            "url": "https://www.mangaread.org?s={{urlKeyword}}&post_type=wp-manga",
+            "method": "GET"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "title": "h3@text",
+              "detailUrl": {
+                "rule": "h3 a@href",
+                "asUrl": true
+              },
+              "cover": {
+                "rule": "legacy:tag.img@src",
+                "asUrl": true
+              },
+              "author": ".mg_author a@text",
+              "category": ".mg_genres a@text",
+              "latestSectionTitle": "legacy:class.chapter.0@tag.a@text"
+            },
+            "list": ".c-tabs-item__content, .page-item-detail",
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail"
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}",
+            "method": "GET"
+          },
+          "response": {
+            "format": "html",
+            "engine": "xpath",
+            "fields": {
+              "title": "//h1/text()",
+              "author": "//div[@class=\"author-content\"][1]/a/text()",
+              "cover": {
+                "rule": "//div[@class=\"summary_image\"][1]/a/img/@src",
+                "asUrl": true
+              },
+              "summary": {
+                "join": [
+                  "//div[@class=\"summary__content show-more\"][1]/p/text()",
+                  "//div[@class=\"summary_content_wrap\"][1]/div[1]/div[1]/div[5]/div[2]/text()"
+                ],
+                "separator": "\n"
+              },
+              "category": {
+                "join": [
+                  "//div[@class=\"post-status\"][1]/div[2]/div[2]/text()",
+                  "//div[@class=\"genres-content\"][1]//a/text()"
+                ],
+                "separator": "\n"
+              }
+            },
+            "item": "$"
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "title": "a@text",
+              "url": {
+                "rule": "a@href",
+                "asUrl": true
+              }
+            },
+            "list": "li.wp-manga-chapter",
+            "requiredFields": [
+              "title",
+              "url"
+            ]
+          },
+          "open": "ui.comic.read",
+          "order": "reverse"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}",
+            "method": "GET"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "fields": {
+              "url": {
+                "first": [
+                  {
+                    "rule": "@data-src",
+                    "asUrl": true
+                  },
+                  {
+                    "rule": "@src",
+                    "asUrl": true
+                  }
+                ]
+              }
+            },
+            "list": ".page-break img"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Dumbing of Age · story archive",
+    "baseUrl": "https://www.dumbingofage.com",
+    "request": {
+      "timeoutMs": 12000
+    },
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/archive-2/"
+          },
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          },
+          "response": {
+            "list": "ul.doa-archive li li > a[href*='/chapter/']",
+            "fields": {
+              "title": "@text",
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail"
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "item": "$",
+            "fields": {
+              "title": "h1.page-title span@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "order": "reverse",
+          "response": {
+            "list": "#comic-list > li.type-comic > a[href*='/comic/']",
+            "fields": {
+              "title": ".comic-title@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "url"
+            ]
+          },
+          "pagination": {
+            "nextRule": "nav.pagination a.next@href",
+            "maxPages": 20
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "list": "#comic img.wp-post-image[src]",
+            "fields": {
+              "url": {
+                "first": [
+                  {
+                    "rule": "@srcset",
+                    "srcset": "largest",
+                    "asUrl": true
+                  },
+                  {
+                    "rule": "@src",
+                    "asUrl": true
+                  }
+                ]
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "The Duck Webcomics",
+    "baseUrl": "https://www.theduckwebcomics.com",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/search/",
+            "query": {
+              "search": "{{keyword}}"
+            }
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a.size24.yanone.blue[href]",
+            "fields": {
+              "title": "@text",
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail"
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "select#page_dropdown option[value]",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "join": [
+                  "{{workBase}}",
+                  {
+                    "rule": "@value"
+                  }
+                ],
+                "requireAll": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read",
+          "vars": {
+            "workBase": {
+              "fromInput": "detailUrl"
+            }
+          },
+          "order": "reverse"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "img.page-image[src]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Comic Fury · 公开分章目录",
+    "baseUrl": "https://comicfury.com",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/search.php",
+            "query": {
+              "combinedquery": "{{keyword}}",
+              "vr": "1"
+            }
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".webcomic-result-title a[href]",
+            "fields": {
+              "title": "@text",
+              "detailUrl": {
+                "rule": "@href",
+                "replacements": [
+                  {
+                    "pattern": "^/comicprofile\\.php\\?url=([A-Za-z0-9_-]+)$",
+                    "replacement": "/read/$1/archive"
+                  }
+                ],
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail"
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a[href~=/comics/[0-9]+$]",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "#preloaded-chunk > div:first-child .is--comic-page .is--image-segments img[src]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Pixie Trix Comix · Series",
+    "baseUrl": "https://pixietrixcomix.com",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".comic-option:has(a[href$=/archive])",
+            "fields": {
+              "title": "img@alt",
+              "detailUrl": {
+                "rule": "a[href$=/archive]@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "select option[value*=/]",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@value",
+                "replacements": [
+                  {
+                    "pattern": "^(.+)$",
+                    "replacement": "/$1"
+                  }
+                ],
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "img#cc-comic[src]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Goblins · 主线与 Tempts Fate",
+    "baseUrl": "https://www.goblinscomic.com",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a[href=/comic/archive],a[href=/tempts-fate/archive]",
+            "fields": {
+              "title": {
+                "rule": "@text",
+                "replacements": [
+                  {
+                    "pattern": "(?i)^archive$",
+                    "replacement": "Goblins"
+                  }
+                ]
+              },
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a[href^=/comic/]:not([href=/comic/rss]):not([href=/comic/archive]), .cc-storyline-header a[href*=/tempts-fate/tf]",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "img#cc-comic[src]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Nuklear Power · 首年连载",
+    "baseUrl": "https://www.nuklearpower.com",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a[href$=/8-bit-theater/],a[href$=/dreadful/]",
+            "fields": {
+              "title": "@text",
+              "detailUrl": {
+                "rule": "@href",
+                "replacements": [
+                  {
+                    "pattern": "/8-bit-theater/$",
+                    "replacement": "/8-bit-theater-archive/?archive_year=2001"
+                  },
+                  {
+                    "pattern": "/dreadful/$",
+                    "replacement": "/dreadful-archive/?archive_year=2011"
+                  }
+                ],
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".cpcal-day a[title][href]",
+            "fields": {
+              "title": "@title",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "#comic img[src*=/comics/]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Comics English · 连载目录",
+    "baseUrl": "https://www.comicsenglish.com",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "li.menu-item a[href^=comic-strips]",
+            "fields": {
+              "title": "@text",
+              "detailUrl": {
+                "rule": "@href",
+                "replacements": [
+                  {
+                    "pattern": "\\\\",
+                    "replacement": "/"
+                  }
+                ],
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".postimage-title a[href]",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "replacements": [
+                  {
+                    "pattern": "\\\\",
+                    "replacement": "/"
+                  }
+                ],
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".entry-content img.size-full[src]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "replacements": [
+                  {
+                    "pattern": "\\\\",
+                    "replacement": "/"
+                  }
+                ],
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Tiger Knight Comics",
+    "baseUrl": "https://www.tigerknight.com",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a#cc-tile,a#nn-tile",
+            "fields": {
+              "title": "h1@text",
+              "detailUrl": {
+                "rule": "@href",
+                "replacements": [
+                  {
+                    "pattern": "/$",
+                    "replacement": "/archive"
+                  }
+                ],
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "td a[href^=/cc/2],td a[href^=/99/2]",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".comic-image img[src],img.comic-image[src]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Something Positive · 两部连载",
+    "baseUrl": "https://somethingpositive.net",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a[href=https://somethingpositive.net/archive/],a[href=https://somethingpositive.net/mousetrapped/]",
+            "fields": {
+              "title": {
+                "rule": "@text",
+                "replacements": [
+                  {
+                    "pattern": "^Archive$",
+                    "replacement": "Something Positive"
+                  }
+                ]
+              },
+              "detailUrl": {
+                "rule": "@href",
+                "replacements": [
+                  {
+                    "pattern": "/mousetrapped/$",
+                    "replacement": "/mousetrapped-archive/"
+                  }
+                ],
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a[href~=^https://somethingpositive[.]net/20[0-9]{2}/[0-9]{2}/[0-9]{2}/]",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".post-thumbnail img.wp-post-image[src]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Giant Robot Club · 作者连载",
+    "baseUrl": "https://www.giantrobot.club",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a[href=/adventurers-two],a[href=/antihero-for-hire]",
+            "fields": {
+              "title": "@text",
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "li.archive-item a[href]:not([href*=-unread-messages-])",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "article img[data-src]",
+            "fields": {
+              "url": {
+                "rule": "@data-src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Sandra and Woo · Gaia",
+    "baseUrl": "https://www.sandraandwoo.com",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a[href=/archive/],a[href=/gaia/]:containsOwn(Gaia)",
+            "fields": {
+              "title": {
+                "rule": "@text",
+                "replacements": [
+                  {
+                    "pattern": "^Comic Archive$",
+                    "replacement": "Sandra and Woo"
+                  }
+                ]
+              },
+              "detailUrl": {
+                "rule": "@href",
+                "replacements": [
+                  {
+                    "pattern": "^/gaia/$",
+                    "replacement": "/gaia/archive/"
+                  }
+                ],
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".archive-title a[rel=bookmark]:not([href*=/welcome-to-sandra-and-woo/]):not([href*=/cover-2/])",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read",
+          "order": "reverse"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "#comic img[src*=/comics/]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Darths & Droids · 独立衍生连载",
+    "baseUrl": "https://www.darthsanddroids.net",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/archive.html"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a[href=/archiveJJ.html],a[href=/archiveR1.html]",
+            "fields": {
+              "title": {
+                "rule": "@href",
+                "replacements": [
+                  {
+                    "pattern": "^/archiveJJ[.]html$",
+                    "replacement": "The Ballad of Jar Jar"
+                  },
+                  {
+                    "pattern": "^/archiveR1[.]html$",
+                    "replacement": "Butch Cassian and the Sundance Droid"
+                  }
+                ]
+              },
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a[href^=/episodes/]:containsOwn(Episode)",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "img[src^=/comics/darths]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Mari Comics · 章节连读",
+    "baseUrl": "https://www.maricomics.com",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a[href$=/twbthoth/archive],a[href$=/supermahou/archive]",
+            "fields": {
+              "title": {
+                "rule": "@href",
+                "replacements": [
+                  {
+                    "pattern": "^.*/twbthoth/archive$",
+                    "replacement": "The Well by the House on the Hill"
+                  },
+                  {
+                    "pattern": "^.*/supermahou/archive$",
+                    "replacement": "Super Mahou"
+                  }
+                ]
+              },
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".cc-storyline-header a[href]:contains(Chapter)",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "img#cc-comic[src]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          },
+          "pagination": {
+            "maxPages": 90,
+            "nextRule": "a.cc-next[rel=next]@href"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Footloose · 整章连读",
+    "baseUrl": "https://www.footloosecomic.com",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a[href=/cherry/archive],a[href=/black-market-magic/archive]",
+            "fields": {
+              "title": {
+                "rule": "@href",
+                "replacements": [
+                  {
+                    "pattern": "^/cherry/archive$",
+                    "replacement": "Cherry"
+                  },
+                  {
+                    "pattern": "^/black-market-magic/archive$",
+                    "replacement": "Black Market Magic"
+                  }
+                ]
+              },
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "h1@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "li.archive-marker:has(.archive-page)",
+            "fields": {
+              "title": "h3@text",
+              "url": {
+                "rule": ".archive-page:first-child a@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "img[itemprop=image][src*=/assets/images/comics/]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          },
+          "pagination": {
+            "maxPages": 90,
+            "nextRule": "a[rel=next]:has(img[itemprop=image])@href"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Cyantian · 作者系列",
+    "baseUrl": "https://www.cyantian.net",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a[href$=/series/kiet/]:has(h3),a[href$=/series/vincent/]:has(h3)",
+            "fields": {
+              "title": "h3@text",
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "select option[value*=/comic/]:matchesOwn(^[KV] [0-9]+$)",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@value",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".click-to-next-wrapper img[src]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          },
+          "pagination": {
+            "maxPages": 90,
+            "nextRule": "a.next-comic@href"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Strawberry Comics · 第一卷",
+    "baseUrl": "https://strawberrycomics.com",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a[href*=/manga_series/love-not-found],a[href*=/manga_series/erstwhile]",
+            "fields": {
+              "title": {
+                "rule": "@href",
+                "replacements": [
+                  {
+                    "pattern": "^.*/love-not-found/?$",
+                    "replacement": "Love Not Found"
+                  },
+                  {
+                    "pattern": "^.*/erstwhile[^/]*/?$",
+                    "replacement": "Erstwhile"
+                  }
+                ]
+              },
+              "detailUrl": {
+                "rule": "@href",
+                "replacements": [
+                  {
+                    "pattern": "/manga_series/love-not-found/?$",
+                    "replacement": "/manga_volume/love-not-found-volume-1/"
+                  },
+                  {
+                    "pattern": "/manga_series/erstwhile[^/]*/?$",
+                    "replacement": "/manga_volume/erstwhile-volume-1/"
+                  }
+                ],
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a[href*=/manga/]:has(h3.manga-related-info-title)",
+            "fields": {
+              "title": "h3@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "#manga-swiper swiper-slide img[data-src]",
+            "fields": {
+              "url": {
+                "rule": "@data-src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Atomic Robo · 完整期刊",
+    "baseUrl": "https://www.atomic-robo.com",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a[href$=/atomicrobo/archive],a#switchcomic[href$=/rsa]",
+            "fields": {
+              "title": {
+                "rule": "@href",
+                "replacements": [
+                  {
+                    "pattern": "^.*/atomicrobo/archive$",
+                    "replacement": "Atomic Robo"
+                  },
+                  {
+                    "pattern": "^.*/rsa$",
+                    "replacement": "Real Science Adventures"
+                  }
+                ]
+              },
+              "detailUrl": {
+                "rule": "@href",
+                "replacements": [
+                  {
+                    "pattern": "/rsa$",
+                    "replacement": "/rsa/archive"
+                  }
+                ],
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".cc-storyline-header a[href]",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "img#cc-comic[src]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          },
+          "pagination": {
+            "maxPages": 90,
+            "nextRule": "a.cc-next[rel=next]@href"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "El Goonish Shive · 独立故事",
+    "baseUrl": "https://www.egscomics.com",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a#archives,a#egsnp",
+            "fields": {
+              "title": {
+                "rule": "@id",
+                "replacements": [
+                  {
+                    "pattern": "^archives$",
+                    "replacement": "El Goonish Shive"
+                  },
+                  {
+                    "pattern": "^egsnp$",
+                    "replacement": "EGS:NP"
+                  }
+                ]
+              },
+              "detailUrl": {
+                "rule": "@href",
+                "replacements": [
+                  {
+                    "pattern": "/egsnp$",
+                    "replacement": "/egsnp/archive"
+                  }
+                ],
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".cc-storyline-header a[href]:not(:containsOwn(El Goonish Shive)):not(:containsOwn(EGS:NP))",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "img#cc-comic[src]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          },
+          "pagination": {
+            "maxPages": 90,
+            "nextRule": "a.cc-next[rel=next]:not([href$=/egsnp/2004-03-30]):not([href$=/egsnp/2004-04-13])@href"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "SAKANA · 正篇与 HOW TO SAKANA 迷你连载",
+    "baseUrl": "https://www.sakana-comic.com",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/comic/archive"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a[href=/comic/archive],a[href=/extra-comics/archive]",
+            "fields": {
+              "title": {
+                "rule": "@href",
+                "replacements": [
+                  {
+                    "pattern": "^/comic/archive$",
+                    "replacement": "SAKANA"
+                  },
+                  {
+                    "pattern": "^/extra-comics/archive$",
+                    "replacement": "HOW TO SAKANA"
+                  }
+                ]
+              },
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": {
+                "first": [
+                  {
+                    "rule": ".cc-storyline-header a:containsOwn(HOW TO SAKANA part 1)@text"
+                  },
+                  {
+                    "rule": "title@text"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".cc-storyline-header a[href]:matchesOwn(^(Chapter [0-9]|HOW TO SAKANA part))",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "img#cc-comic[src]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          },
+          "pagination": {
+            "maxPages": 90,
+            "nextRule": "a.cc-next[rel=next]:not([href*=/saturday-night-title-page])@href"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Christopher Baldwin · 双连载",
+    "baseUrl": "https://www.baldwinpage.com",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/onewaycomic/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a[href$=/onewaycomic/]:has(span),a[href$=spacetrawler.com/]:has(span)",
+            "fields": {
+              "title": "span@text",
+              "detailUrl": {
+                "rule": "@href",
+                "replacements": [
+                  {
+                    "pattern": "^https?://www[.]baldwinpage[.]com/onewaycomic/$",
+                    "replacement": "https://www.baldwinpage.com/onewaycomic/archive/"
+                  },
+                  {
+                    "pattern": "^https?://www[.]spacetrawler[.]com/$",
+                    "replacement": "https://www.baldwinpage.com/spacetrawler/archive/"
+                  }
+                ],
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a[href*=/onewaycomic/20]:matchesOwn(^[0-9]{2}/[0-9]{2}/[0-9]{2}),a[href*=/spacetrawler/20]:matchesOwn(^[0-9]{2}/[0-9]{2}/[0-9]{2})",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read",
+          "order": "reverse"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".entry-content img[src*=_oneway_],.entry-content img[src*=-spacetrawler],#comic img[src*=-spacetrawler]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "replacements": [
+                  {
+                    "pattern": "^http://www[.]baldwinpage[.]com/",
+                    "replacement": "https://www.baldwinpage.com/"
+                  }
+                ],
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "コミックエッセイ劇場 · 最新连载目录",
+    "baseUrl": "https://www.comic-essay.com",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/comics/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a.thum-list__link[href*=/episode/]:has(img[alt])",
+            "fields": {
+              "title": "img@alt",
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a.episode-list__item--link[href*=/read/]",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read",
+          "order": "reverse"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".episode-comic__image img[src]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Éditions Lapin · 法语漫画目录",
+    "baseUrl": "https://www.lapin.org",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/portail-webcomics/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a[href=https://dieu.lapin.org/stories.php],a[href=https://demain.lapin.org/stories.php]",
+            "fields": {
+              "title": "@text",
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a[href^=index.php?number=]:has(img[src^=minis/])",
+            "fields": {
+              "title": "img@alt",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "img[src^=strips/]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "ベビーカレンダー · 漫画连载",
+    "baseUrl": "https://baby-calendar.jp",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/smilenews/newsseries/all"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a.row[href^=/smilenews/newsseries/detail/]:has(img[alt])",
+            "fields": {
+              "title": "img@alt",
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".news-article a.row[href^=/smilenews/detail/]",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".articleParts p img[src*=/upload/news/files/]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "小学館 HugKum · 漫画专栏",
+    "baseUrl": "https://hugkum.sho.jp",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/series"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a.series_link[href$=series12],a.series_link[href$=series13]",
+            "fields": {
+              "title": ".series_name@text",
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".p-media__body a[title][href~=^https://hugkum[.]sho[.]jp/[0-9]+$]",
+            "fields": {
+              "title": "@title",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".entry-content > .wp-block-image img[src*=/uploads/]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "オモコロ · 四格漫画",
+    "baseUrl": "https://omocoro.jp",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/comic/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".title a[href*=/comic/]:matchesOwn(サボり先輩|悲熊)",
+            "fields": {
+              "title": {
+                "rule": "@text",
+                "regex": "(サボり先輩|悲熊)"
+              },
+              "detailUrl": {
+                "rule": "@text",
+                "replacements": [
+                  {
+                    "pattern": "^.*サボり先輩.*$",
+                    "replacement": "https://omocoro.jp/tag/サボり先輩/"
+                  },
+                  {
+                    "pattern": "^.*悲熊.*$",
+                    "replacement": "https://omocoro.jp/tag/悲熊/"
+                  }
+                ],
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".title a[href*=/comic/]",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".article-body.comic .comic-image img[src]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "婦人公論 · 连载漫画",
+    "baseUrl": "https://fujinkoron.jp",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/list/manga"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a.series-col-link[href=/category/ottosissou],a.series-col-link[href=/category/gibo_shien]",
+            "fields": {
+              "title": {
+                "rule": "@href",
+                "replacements": [
+                  {
+                    "pattern": "^/category/ottosissou$",
+                    "replacement": "定年前に失踪した夫"
+                  },
+                  {
+                    "pattern": "^/category/gibo_shien$",
+                    "replacement": "夫が義母にコッソリ援助"
+                  }
+                ]
+              },
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a.articles-v-item[href^=/articles/-/]",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "article.article-body img.main-image[src]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          },
+          "pagination": {
+            "maxPages": 90,
+            "nextRule": "a.pagination__link:containsOwn(＞)@href"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "CHANTO WEB · コミックエッセイ",
+    "baseUrl": "https://chanto.jp.net",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/list/comic"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".m-comic-row__info:has(a[href^=/list/comic/])",
+            "fields": {
+              "title": "h2.m-comic-row__ttl@text",
+              "detailUrl": {
+                "rule": "a.c-btn__item@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".m-comic-col__content a.c-btn__item[href^=/articles/-/]",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read",
+          "order": "reverse"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "article img.main-image",
+            "fields": {
+              "url": {
+                "first": [
+                  {
+                    "rule": "@data-src",
+                    "asUrl": true
+                  },
+                  {
+                    "rule": "@src",
+                    "asUrl": true
+                  }
+                ]
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "講談社 KAQREAL · 纪实漫画",
+    "baseUrl": "https://gendai.media",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/kaqreal"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "main a[href~=^/comic/kaqreal/[0-9]+$]:has(img[alt])",
+            "fields": {
+              "title": "img@alt",
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "li a[href~=^/comic/kaqreal/[0-9]+/[0-9]+$]",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read",
+          "order": "reverse"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "main div.flex.flex-col.gap-4.pt-6 > img[src]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "よみタイ · 双连载",
+    "baseUrl": "https://yomitai.jp",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/series/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "h3 a[href$=/series/todai/],h3 a[href$=/series/aboutmyfather/]",
+            "fields": {
+              "title": "@text",
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "h3 a[href*=/series/todai/],h3 a[href*=/series/aboutmyfather/]",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read",
+          "order": "reverse"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "article .content-slide img[src*=/uploads/]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          },
+          "pagination": {
+            "maxPages": 90,
+            "nextRule": "article a:contains(次のページ:)@href"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "レタスクラブ · 漫画连载",
+    "baseUrl": "https://www.lettuceclub.net",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/news/serial/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a[href~=^/news/serial/[0-9]+/$]:has(img[alt])",
+            "fields": {
+              "title": "img@alt",
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "li a[href^=/news/article/][href$=/display/]",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "replacements": [
+                  {
+                    "pattern": "/display/$",
+                    "replacement": "/"
+                  }
+                ],
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".newsArticleTexts figure img[src*=/i/N1/]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          },
+          "pagination": {
+            "maxPages": 90,
+            "nextRule": "a[href*=/news/article/]:contains(次ページ：)@href"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Orange Page · 双连载",
+    "baseUrl": "https://www.orangepage.net",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/comic"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a[href$=/series-comic/tokyonodaidokoro],a[href$=/series-comic/setouchisimadayori]",
+            "fields": {
+              "title": "@text",
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a[href*=/comic/series-comic/]:has(p.date)",
+            "fields": {
+              "title": "p.font-semibold@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".articleDetailTxt figure.wp-block-image.size-large img[src]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "たまひよ · 作者漫画目录",
+    "baseUrl": "https://st.benesse.ne.jp",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/comics/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "article.comics_tag:has(.comics_ttl a[href^=/tags/])",
+            "fields": {
+              "title": ".comics_data-writer@text",
+              "detailUrl": {
+                "rule": ".comics_ttl a@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "ul.article_list_secondary li a[href*=/content/]:matches(ツボウチ育児劇場|育児なめてました日記)",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".article_detail_item figure.blockquote_area img[src]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "ESSE · 漫画专栏",
+    "baseUrl": "https://esse-online.jp",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/list/series?page=3&per_page=15"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a.m-article-row__title[href=/category/dog],a.m-article-row__title[href=/category/baby]",
+            "fields": {
+              "title": "@text",
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "h1.c-headline__main-title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a.m-article-row__title[href^=/articles/-/]",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "article .image-area img[data-src]",
+            "fields": {
+              "url": {
+                "rule": "@data-src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          },
+          "pagination": {
+            "maxPages": 90,
+            "nextRule": "a.c-btn-link__item:contains(次ページ)@href"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "saita · 生活连载",
+    "baseUrl": "https://saita-puls.com",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/series"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a[href=/feature/68],a[href=/feature/67]",
+            "fields": {
+              "title": "h2.featureBox__title@text",
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "li.articleBox__item a[href^=/voice/]",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "article picture img[src*=/article/]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "マイナビニュース · 四格漫画",
+    "baseUrl": "https://news.mynavi.jp",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/tag/manga/article_type/series/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a.c-archiveList_listNode_link[href^=/article/tower-],a.c-archiveList_listNode_link[href^=/article/country-]",
+            "fields": {
+              "title": {
+                "rule": "h3@text",
+                "regex": "(田舎あるある|タワマン暮らし)"
+              },
+              "detailUrl": {
+                "rule": "@href",
+                "replacements": [
+                  {
+                    "pattern": "^/article/(tower|country)-[0-9]+/$",
+                    "replacement": "/series/$1/"
+                  }
+                ],
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a.summaryList_listNode_link[href^=/article/]",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "article img.photo_table__img[src]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "ママ広場 · 原创漫画",
+    "baseUrl": "https://mamahiroba.com",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/entry/series/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "main .originalcomic li[data-href*=/entry/series/]",
+            "fields": {
+              "title": ".list01-ttl@text",
+              "detailUrl": {
+                "rule": "@data-href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "main dl.series_list[data-href]",
+            "fields": {
+              "title": ".list01-ttl@text",
+              "url": {
+                "rule": "@data-href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "main .article-content figure.wp-block-image img[src*=/uploads/]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "miho.haha · 作者漫画",
+    "baseUrl": "https://miho-haha.napbizblog.jp",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "li a[href*=/category/]:matchesOwn(お姉ちゃんだから|インフルエンザの恐怖)",
+            "fields": {
+              "title": "@text",
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".archive a[href*=/post-]:has(h2.heading-archive)",
+            "fields": {
+              "title": "h2.heading-archive@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "article .content p > img.size-full, article section.content > img.size-full",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "ウーマンエキサイト · 公开漫画",
+    "baseUrl": "https://woman.excite.co.jp",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/article/comic_essay/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a.c-article-item__container[href^=/article/comic_essay/lifestyle/]",
+            "fields": {
+              "title": ".c-article-item__title strong@text",
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a.c-article-item__container[href^=/article/lifestyle/rid_]",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read",
+          "order": "reverse"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "article .edit-area img[src]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          },
+          "pagination": {
+            "maxPages": 90,
+            "nextRule": "a[href*=/pid_]:contains(次のページ)@href"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "すくパラぷらす · 公开分话",
+    "baseUrl": "https://sukupara.jp",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/plus/mag_list.php?mangaKbn=1"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a[href=mag_top.php?manga_id=168],a[href=mag_top.php?manga_id=178]",
+            "fields": {
+              "title": "@text",
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".newest-story-tit a[href^=mag_detail.php],dd li a[href^=mag_detail.php]",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read",
+          "order": "reverse"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".magarea img[src^=/plus/manga/]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          },
+          "pagination": {
+            "maxPages": 90,
+            "nextRule": "a[href*=page_no=]:has(img[alt=次のページへ])@href"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "幻冬舎plus · 漫画连载",
+    "baseUrl": "https://www.gentosha.jp",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/topic/comic/?page=2"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "#main article.article:has(.series:matchesOwn(オタ活1年生|解剖医・今宮准教授の推理))",
+            "fields": {
+              "title": ".series@text",
+              "detailUrl": {
+                "rule": ".series@text",
+                "replacements": [
+                  {
+                    "pattern": "^オタ活1年生$",
+                    "replacement": "/series/otakatsuichinennsei/"
+                  },
+                  {
+                    "pattern": "^解剖医・今宮准教授の推理$",
+                    "replacement": "/series/kaibouiimamiya/"
+                  }
+                ],
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "#main .articleList01 article.article:not(:contains(会員限定)) > a[href^=/article/]",
+            "fields": {
+              "title": ".title@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".articleDetail.wysiwyg img[src*=_p_uploads_]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Honkai Impact 3rd · 官方英文漫画",
+    "baseUrl": "https://manga.honkaiimpact3.com",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".comic-swiper a[href*=/book/]",
+            "fields": {
+              "title": "@text",
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".detail_chapter_container a[href*=/book/]:not(:contains(Wallpapers))",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".comic-wrapper img.comic_img[data-original]",
+            "fields": {
+              "url": {
+                "rule": "@data-original",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "FGO · マンガで分かる！原作与续作",
+    "baseUrl": "https://www.fate-go.jp",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/manga_fgo3/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a[href=/manga_fgo/]:has(img),a[href=/manga_fgo2/]:has(img)",
+            "fields": {
+              "title": {
+                "rule": "@href",
+                "replacements": [
+                  {
+                    "pattern": "^/manga_fgo/$",
+                    "replacement": "マンガで分かる！Fate/Grand Order"
+                  },
+                  {
+                    "pattern": "^/manga_fgo2/$",
+                    "replacement": "もっとマンガで分かる！Fate/Grand Order"
+                  }
+                ]
+              },
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a[href^=comic][href$=.html]:has(img[alt^=第])",
+            "fields": {
+              "title": "img@alt",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "p.comic img[src]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "泰拉记事社 · 鹰角官方漫画",
+    "baseUrl": "https://terra-historicus.hypergryph.com",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/api/comic"
+          },
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 30
+          },
+          "response": {
+            "format": "json",
+            "engine": "jsonpath",
+            "list": "$.data[*]",
+            "fields": {
+              "title": "$.title",
+              "cover": "$.cover",
+              "detailUrl": {
+                "concat": [
+                  {
+                    "literal": "https://terra-historicus.hypergryph.com/api/comic/"
+                  },
+                  {
+                    "rule": "$.cid"
+                  }
+                ],
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "cover",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail"
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "json",
+            "engine": "jsonpath",
+            "item": "$.data",
+            "fields": {
+              "title": "$.title",
+              "cover": "$.cover"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "json",
+            "engine": "jsonpath",
+            "list": "$.data.episodes[*]",
+            "fields": {
+              "title": "$.title",
+              "url": {
+                "concat": [
+                  {
+                    "rule": "{{url}}"
+                  },
+                  {
+                    "literal": "/episode/"
+                  },
+                  {
+                    "rule": "$.cid"
+                  }
+                ],
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}",
+            "timeoutMs": 45000
+          },
+          "response": {
+            "format": "json",
+            "engine": "jsonpath",
+            "list": "$.data.pageInfos[*]",
+            "fields": {
+              "number": "{{rowNumber}}"
+            },
+            "requiredFields": [
+              "number"
+            ],
+            "numberedImageMetadata": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Amilova · 英文原作双连载",
+    "baseUrl": "https://www.amilova.com",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/en/comics-manga.html"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".comic_big_cover:has(a.cover_wrapper[href*=/the-black-doctor/]),.comic_big_cover:has(a.cover_wrapper[href*=/pantheon/])",
+            "fields": {
+              "title": "h3@text",
+              "detailUrl": {
+                "rule": "a.cover_wrapper@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "#selectch a[href$=/page-1.html]:matchesOwn(^[0-9]+$)",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "#comic:not(:has(table)) img.image[itemprop=contentURL]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          },
+          "pagination": {
+            "maxPages": 90,
+            "nextRule": "#comic a[rel=next][href$=.html]:not([href$=/page-1.html])@href"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Creators Syndicate · 日刊漫画",
+    "baseUrl": "https://www.creators.com",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/categories/comics"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a.featured-title[href*=/read/]",
+            "fields": {
+              "title": {
+                "rule": "@text",
+                "regex": "^(.+) for [A-Za-z]+ [0-9]+, [0-9]{4}$"
+              },
+              "detailUrl": {
+                "rule": "@href",
+                "replacements": [
+                  {
+                    "pattern": "^https://www[.]creators[.]com/read/([a-z0-9-]+)/.+$",
+                    "replacement": "https://www.creators.com/features/$1"
+                  }
+                ],
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a[href*=/read/]:has(h5.title small.date)",
+            "fields": {
+              "title": "h5.title@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a.fancybox[href^=https://cdn.alphacomedy.com/]",
+            "fields": {
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Sarah Burrini · 作者漫画",
+    "baseUrl": "https://sarahburrini.com",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a[href$=/category/comic/mini-ponyhof/],a[href$=/category/comic/die-nebenberuflichen-abenteuer-von-nerd-girl/]",
+            "fields": {
+              "title": "@text",
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".elementor-post__title a[href*=/comic/]",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".elementor-widget-theme-post-featured-image img[src*=/uploads/]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Fumetti della Gleba · 意大利漫画",
+    "baseUrl": "https://www.fumettidellagleba.org",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/fumetti/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "h3.titoloserie a[href$=/7/berutti],h3.titoloserie a[href$=/36/arriva-sergio]",
+            "fields": {
+              "title": "@text",
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".homeserie .titolo_su a[href*=/fumetti/fumetto/]",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".articolo > img.monocolonna[src]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Kaleva · 芬兰报刊漫画（最近两期）",
+    "baseUrl": "https://www.kaleva.fi",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/sarjakuvat"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a.cartoon__title[href^=/sarjakuvat/]",
+            "fields": {
+              "title": "@text",
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a.cartoon-strip__change-date[href^=/sarjakuvat/],.cartoon-strip__image a[href^=/sarjakuvat/]",
+            "fields": {
+              "title": {
+                "rule": "@href",
+                "replacements": [
+                  {
+                    "pattern": "^/sarjakuvat/[^/]+/([0-9]+)$",
+                    "replacement": "期号 $1"
+                  }
+                ]
+              },
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".cartoon-strip__image img[src]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "WillTirando · 巴西漫画",
+    "baseUrl": "https://www.willtirando.com.br",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a[href$=/category/anesia/]:has(img),a[href$=/category/astolfo/]:has(img)",
+            "fields": {
+              "title": {
+                "rule": "@href",
+                "replacements": [
+                  {
+                    "pattern": "^.*/anesia/$",
+                    "replacement": "Anésia"
+                  },
+                  {
+                    "pattern": "^.*/astolfo/$",
+                    "replacement": "Astolfo"
+                  }
+                ]
+              },
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "article .entry-title a[href]:matchesOwn(^(Anésia|Astolfo).*#)",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "article .entry-content img.size-full[src*=/uploads/]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "El Espectador · 哥伦比亚报刊漫画",
+    "baseUrl": "https://www.elespectador.com",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/opinion/caricaturistas/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "h2 a[href*=/jarape/candida-],h2 a[href*=/nieves/nieves-]",
+            "fields": {
+              "title": "@text",
+              "detailUrl": {
+                "rule": "@href",
+                "replacements": [
+                  {
+                    "pattern": "/(candida|nieves)-[0-9]+/$",
+                    "replacement": "/"
+                  }
+                ],
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "h2 a[href*=/jarape/candida-],h2 a[href*=/nieves/nieves-]@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "h2 a[href*=/jarape/candida-],h2 a[href*=/nieves/nieves-]",
+            "fields": {
+              "title": {
+                "rule": "@href",
+                "replacements": [
+                  {
+                    "pattern": "^.*/(candida|nieves)-([0-9]+)/$",
+                    "replacement": "$1 #$2"
+                  }
+                ]
+              },
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "img.ImageArticle-Image[src*=/wp-content/uploads/]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Última Quimera · Orlandeli",
+    "baseUrl": "https://www.ultimaquimera.com.br",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a[href$=/category/grump/],a[href$=/category/o-mundo-de-yang/]",
+            "fields": {
+              "title": "@text",
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".entry-title a[href]",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".the_content_wrapper img[src*=/uploads/],img.alignnone.size-full[src*=/uploads/]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "replacements": [
+                  {
+                    "pattern": "^http://ultimaquimera[.]com[.]br/",
+                    "replacement": "https://www.ultimaquimera.com.br/"
+                  }
+                ],
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "DrPepper · 巴西双连载",
+    "baseUrl": "https://doutorpepper.com.br",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a[href$=/category/casal-casual/],a[href$=/category/digo-o-mendigo/]",
+            "fields": {
+              "title": "@text",
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "article:has(.entry-content img.aligncenter) .entry-title a[href]",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "article .entry-content img.aligncenter[src*=/uploads/]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Vacilândia · Dito e Divino / Zíper e Lisa",
+    "baseUrl": "https://vacilandia.com",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a[href$=/serie/dito-e-divino/],a[href$=/serie/ziper-e-lisa/]",
+            "fields": {
+              "title": "@text",
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".comic-card__title a[href*=/tirinhas/]",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "img.single-comic__image,.single-comic__description img[data-src*=/uploads/]",
+            "fields": {
+              "url": {
+                "first": [
+                  {
+                    "rule": "@data-src",
+                    "asUrl": true
+                  },
+                  {
+                    "rule": "@src",
+                    "asUrl": true
+                  }
+                ]
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Авторский Комикс · 俄语原创双连载（第2期起）",
+    "baseUrl": "https://acomics.ru",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/comics?sort=subscr_count"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".title a[href=/~rats-n-cats],.title a[href=/~elf-v-kedah]",
+            "fields": {
+              "title": "@text",
+              "detailUrl": {
+                "rule": "@href",
+                "replacements": [
+                  {
+                    "pattern": "^(/~[a-z-]+)$",
+                    "replacement": "$1/content"
+                  }
+                ],
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".serial-content-issues a.issue-preview[href]:not([href$=/1])",
+            "fields": {
+              "title": ".issue-preview-number@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "img.issue[src^=/upload/]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Kel McDonald · Sorcery 101 与短篇选集",
+    "baseUrl": "https://kelmcdonald.com",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/comics/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".entry-content a[href$=/sorcery-101-chapter-list/],.cardfront a[href$=/shorts-comic-list/]",
+            "fields": {
+              "title": {
+                "rule": "@href",
+                "replacements": [
+                  {
+                    "pattern": "^.*/sorcery-101-chapter-list/$",
+                    "replacement": "Sorcery 101"
+                  },
+                  {
+                    "pattern": "^.*/shorts-comic-list/$",
+                    "replacement": "Shorts"
+                  }
+                ]
+              },
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".entry-content figure:has(a[href*=/sorcery-101/sorcery101-ch-]),.entry-content figure:has(a[href$=/shorts/outofchaos1/]),.entry-content figure:has(a[href$=/shorts/icfos1/])",
+            "fields": {
+              "title": "figcaption strong@text",
+              "url": {
+                "rule": "a@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".webcomic-image img.attachment-full[src]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          },
+          "pagination": {
+            "maxPages": 90,
+            "nextRule": "a.next-webcomic-link:not([href*=/sorcery-101/sorcery101-ch-]):not([href$=/shorts/wighistory1/]):not([href$=/shorts/outofchaos1/])@href"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "The Daily Wildcat · 校园连载",
+    "baseUrl": "https://wildcat.arizona.edu",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/category/comics/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "h2 a[href*=/comics/]:matchesOwn(Olive Branch #|Quaservo #)",
+            "fields": {
+              "title": {
+                "rule": "@text",
+                "regex": "(Olive Branch|Quaservo)"
+              },
+              "detailUrl": {
+                "rule": "@href",
+                "replacements": [
+                  {
+                    "pattern": "^.*/comics/[^/]*olive-branch-[0-9]+/$",
+                    "replacement": "/tag/olive-branch/"
+                  },
+                  {
+                    "pattern": "^.*/comics/[^/]*quaservo-[0-9]+/$",
+                    "replacement": "/?s=Quaservo"
+                  }
+                ],
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "h2 a[href*=/comics/]:matchesOwn(Olive Branch #|Quaservo #)",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".sno-story-body-content img[src*=/uploads/]",
+            "fields": {
+              "url": {
+                "rule": "@src",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Daily Trojan · 校园漫画",
+    "baseUrl": "https://dailytrojan.com",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/category/opinion/comics/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "h2.entry-title a[href*=/uscene-by-lyndzi-],h2.entry-title a[href*=/screaming-and-crying-]",
+            "fields": {
+              "title": {
+                "rule": "@href",
+                "replacements": [
+                  {
+                    "pattern": "^.*/uscene-by-lyndzi-.*$",
+                    "replacement": "USCene By Lyndzi"
+                  },
+                  {
+                    "pattern": "^.*/screaming-and-crying-.*$",
+                    "replacement": "Screaming and Crying"
+                  }
+                ]
+              },
+              "detailUrl": {
+                "rule": "@href",
+                "replacements": [
+                  {
+                    "pattern": "^.*/(uscene-by-lyndzi|screaming-and-crying)-[^/]+/$",
+                    "replacement": "/tag/$1/"
+                  }
+                ],
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": {
+                "rule": "title@text",
+                "replacements": [
+                  {
+                    "pattern": "-",
+                    "replacement": " "
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "h2.entry-title a[href*=/uscene-by-lyndzi-],h2.entry-title a[href*=/screaming-and-crying-]",
+            "fields": {
+              "title": "@text",
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".entry-content .wp-block-image a[href*=/uploads/]",
+            "fields": {
+              "url": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "assets": {
+            "headers": {
+              "Referer": "{{chapterUrl}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Dagens Nyheter · 瑞典报刊漫画",
+    "baseUrl": "https://www.dn.se",
+    "pages": {
+      "ui.search": {
+        "list": {
+          "request": {
+            "url": "/serier/"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": "a[href=/serier/assar/],a[href=/serier/faglar/]",
+            "fields": {
+              "title": "@text",
+              "detailUrl": {
+                "rule": "@href",
+                "asUrl": true
+              }
+            },
+            "requiredFields": [
+              "title",
+              "detailUrl"
+            ]
+          },
+          "open": "ui.detail",
+          "catalog": {
+            "searchFields": [
+              "title"
+            ],
+            "pageSize": 20
+          }
+        }
+      },
+      "ui.detail": {
+        "info": {
+          "request": {
+            "url": "{{url}}"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "item": "$",
+            "fields": {
+              "title": "title@text"
+            }
+          }
+        },
+        "chapters": {
+          "request": {
+            "reuse": "info"
+          },
+          "response": {
+            "format": "html",
+            "engine": "css",
+            "list": ".comic__image img[alt][src]",
+            "fields": {
+              "title": "@alt",
+              "url": {
+                "first": [
+                  {
+                    "rule": "@srcset",
+                    "regex": "(https://static[.]bonniernews[.]se/gcs/bilder/serier/[^ ,]+) [0-9]+w$",
+                    "asUrl": true
+                  },
+                  {
+                    "rule": "@src",
+                    "asUrl": true
+                  }
+                ]
+              }
+            },
+            "requiredFields": [
+              "url"
+            ]
+          },
+          "open": "ui.comic.read"
+        }
+      },
+      "ui.comic.read": {
+        "content": {
+          "response": {
+            "format": "text",
+            "fields": {
+              "url": "{{url}}"
+            },
+            "requiredFields": [
+              "url"
+            ]
+          }
+        }
+      }
+    }
+  }
+]
