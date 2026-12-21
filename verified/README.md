@@ -329,3 +329,322 @@
 | 啃书阁 | www.kenshuwx.com | 斗破苍穹 |
 | 速速中文 | www.susuzw.com | 斗破苍穹 |
 | o🌸八一中文m🎉🍑#1 | m.zwduxs.com | 斗破苍穹 |
+
+## 2026-12-21 批量新增规则搜索示例
+
+以下 300 条为本次批量追加规则；成人来源默认停用，启用前请先确认站点规则和使用地区。
+
+### 新增视频（100 条）
+
+| 站点 | 域名 | 搜索词 |
+|---|---|---|
+| 央视公开点播 | tv.cctv.com | 音乐厅 |
+| FOSDEM 2025 · recorded events across tracks | archive.fosdem.org | Rust |
+| Framatube · PeerTube public videos | framatube.org | Framasoft |
+| 新华网 · 逐梦苍穹专题公开视频 | news.cn | 航天 |
+| 故宫博物院 | dpm.org.cn | 故宫 |
+| video.hoou.de · 公开视频 | video.hoou.de | Erklärvideo: Social Media Algorithmus |
+| video.europalestine.com · 公开视频 | video.europalestine.com | Une femme agressée par le responsable d’un Lidl |
+| haohuazy.com | haohuazy.com | 西游记 |
+| peertube.1984.cz · 公开视频 | peertube.1984.cz | Podolí, to je buzen ráj! feat. BILLA |
+| tube.f3a.net · 公开视频 | tube.f3a.net | Ben Blaine - Nina Forever Q&amp;A |
+| yonghu.ffzyapi8.com | yonghu.ffzyapi8.com | 三国演义 |
+| peertube.beeldengeluid.nl · 公开视频 | peertube.beeldengeluid.nl | De KLM-machine ''Willem Bontekoe'' verongelukt |
+| peertube.art3mis.de · 公开视频 | peertube.art3mis.de | BROWN BEAR BROWN BEAR WHAT DO YOU SEE - BILL MARTIN |
+| piraten.space · 公开视频 | piraten.space | Der digitale Freiheitskampf – Gespräch mit |
+| video.2bpencil.online · 公开视频 | video.2bpencil.online | 2b_sstv_sample |
+| U酷影视 | api.ukuapi88.com | 西游记 |
+| caiji.jjzyapi.com | caiji.jjzyapi.com | 三国演义 |
+| zuida.xyz | zuida.xyz | 夫妻 |
+| blurt.media · 公开视频 | blurt.media | Only You Now V4 |
+| foss.video · 公开视频 | foss.video | Setting up LDAP on BookStack |
+| stream.ilc.upd.edu.ph · 公开视频 | stream.ilc.upd.edu.ph | 12-11-23-AM UVLe 22 Gradebook Training |
+| ffzy.tv | ffzy.tv | 三国演义 |
+| praxis.tube · 公开视频 | praxis.tube | "Haz" of Infrared - CAIR Georgia - April 28, 2024 |
+| friprogramvarusyndikatet.tv · 公开视频 | friprogramvarusyndikatet.tv | Jolla Hackday greetings 2026-09-16 |
+| 金鹰点播 | jinyingzy.com | 西游记 |
+| peertube.martiabernathey.com · 公开视频 | peertube.martiabernathey.com | Host Peertube or Mastodon Easily |
+| video.olos311.org · 公开视频 | video.olos311.org | Unit 1.1 GIPs |
+| tube.dddug.in · 公开视频 | tube.dddug.in | Sand and Receive / 모래들과 파도들 Teaser M/V |
+| gnulinux.tube · 公开视频 | gnulinux.tube | I use RYF-Certified Hardware. What is it really |
+| pt.thishorsie.rocks · 公开视频 | pt.thishorsie.rocks | Best of Twitch Ponies: April 2024 |
+| peertube.apse-asso.fr · 公开视频 | peertube.apse-asso.fr | [Podcast] Le théâtre du management (Jean-Michel |
+| vid.freedif.org · 公开视频 | vid.freedif.org | Des Black blocs dérobent le petit train de Grenoble |
+| kino.schuerz.at · 公开视频 | kino.schuerz.at | re:publica 2024: Barbara Blaha - Alles muss man |
+| videos.shmalls.pw · 公开视频 | videos.shmalls.pw | Porter Robinson &amp; Madeon - Shelter [Melvoice and |
+| video.lern.link · 公开视频 | video.lern.link | Moodle 5.3 - Was hat sich geändert, was ist neu? |
+| watch.linuxrenaissance.com · 公开视频 | watch.linuxrenaissance.com | Stupidly Simple Notes Taking With Emacs |
+| bf.xoxowin86cisyap.com | bf.xoxowin86cisyap.com | 三国演义 |
+| koreus.tv · 公开视频 | koreus.tv | about_the_elasticity_of_palm_trees |
+| peertube.kaleidos.net · 公开视频 | peertube.kaleidos.net | Grid Layout special announcement and demo! - Clara |
+| benslightofday.com · 公开视频 | benslightofday.com | Falafels Game Part-1 |
+| peertube.tv · 公开视频 | peertube.tv | starwars iv a new-hope |
+| tube.t-dose.org · 公开视频 | tube.t-dose.org | LivingLinux - Games on RISC-V |
+| skilltech.tube · 公开视频 | skilltech.tube | Plan d’études Video |
+| jhysj.jiaheyy.top | jhysj.jiaheyy.top | 爱情 |
+| peertube.cloud.nerdraum.de · 公开视频 | peertube.cloud.nerdraum.de | plate 1 by five |
+| tv.naturceredigion.cymru · 公开视频 | tv.naturceredigion.cymru | Beaver wildfire animation |
+| 360 资源 | 360zyzz.com | 西游记 |
+| peertube.skorpil.cz · 公开视频 | peertube.skorpil.cz | Cesta k selfhostingu |
+| 光速资源 | api.guangsuapi.com | 西游记 |
+| video.pavel-english.ru · 公开视频 | video.pavel-english.ru | Where did English come from - Claire Bowern |
+| TNAFLIX · 成人短片 | tnaflix.com | massage |
+| SPANKINGTUBE · 成人短片 | spankingtube.com | husband |
+| PORNTREX · 成人短片 | porntrex.com | wife |
+| MATURE · 成人短片 | mature.nl | mature |
+| ALPHAPORNO · 成人短片 | m.alphaporno.com | massage |
+| XVIDEOS · 成人短片 | xvideos.com | wife |
+| peertube.hlpnet.dk · 公开视频 | peertube.hlpnet.dk | Greatest Hits 1960s One Hits Wonder Of All Time - |
+| videos.danksquad.org · 公开视频 | videos.danksquad.org | Penn &amp; Teller Explain Numbers |
+| peertube.th3rdsergeevich.xyz · 公开视频 | peertube.th3rdsergeevich.xyz | Операция: КОШЬКА |
+| 大众 | cdn.dzzyapi.com | 西游记 |
+| video.thepolarbear.co.uk · 公开视频 | video.thepolarbear.co.uk | Best and worst Linux distros in a tier list - |
+| tube.yourdata.network · 公开视频 | tube.yourdata.network | Eerste keer Nextcloud instellen |
+| peer.pvddhhnk.nl · 公开视频 | peer.pvddhhnk.nl | Granuliet in Alkmaardermeer |
+| elltube.gr · 公开视频 | elltube.gr | Πως να κάντε εγκατάσταση το Docker και Portainer No1 |
+| mujiziyuan00.com | mujiziyuan00.com | 三国演义 |
+| kadras.live · 公开视频 | kadras.live | Auksinis berniukas S01E118 |
+| autonomy.tube · 公开视频 | autonomy.tube | Pat Miletich: Building Champions, Healing Land, and |
+| tube.niel.me · 公开视频 | tube.niel.me | Soul Kitchen – Fallin' |
+| peertube.eqver.se · 公开视频 | peertube.eqver.se | The Future of VPN is No VPN |
+| videos.sabbai.one · 公开视频 | videos.sabbai.one | Anime Winter '24 Rückblick &#124; AniKarl |
+| watch.eeg.cl.cam.ac.uk · 公开视频 | watch.eeg.cl.cam.ac.uk | TESSERA (Workshop on Foundational AI to forecast |
+| tube.azbyka.ru · 公开视频 | tube.azbyka.ru | Последование ко Святому Причащению (субтитры) |
+| peertube.teftera.com · 公开视频 | peertube.teftera.com | Comment Avoir Un Mail Étudiants FR |
+| prtb.komaniya.work · 公开视频 | prtb.komaniya.work | 素人でも「ドットフィギュア」でならオリキャラフィギュアを作れるのでは！？ |
+| video.pa3weg.nl · 公开视频 | video.pa3weg.nl | Summer Holiday 2024 - Scandinavia |
+| pt.minhinprom.ru · 公开视频 | pt.minhinprom.ru | Мутный синтез цифровых автоматов (ОВТ 11) |
+| peer.acidfog.com · 公开视频 | peer.acidfog.com | Needle Up (Uncensored) |
+| xiguazy.tv | xiguazy.tv | 三国演义 |
+| moduzy.com | moduzy.com | 三国演义 |
+| videos.pair2jeux.tube · 公开视频 | videos.pair2jeux.tube | 0 A. D. Empires Ascendant — Alpha 27 Agni Trailer |
+| tube.felinn.org · 公开视频 | tube.felinn.org | La Crèche : Mécanique d'un conflit - Teaser |
+| tube.sinux.pl · 公开视频 | tube.sinux.pl | Mikrotik - Podstawowa konfiguracja sieci LAN |
+| peertube.great-service.de · 公开视频 | peertube.great-service.de | Die Pyramiden Lüge |
+| hong.hgyx.vip | hong.hgyx.vip | 三国演义 |
+| video.mttv.it · 公开视频 | video.mttv.it | Enshittification and the Rot Economy -  A Deep |
+| vid.northbound.online · 公开视频 | vid.northbound.online | 80's Sex Ed PSA - Premarital Sex |
+| peertube.mesnumeriques.fr · 公开视频 | peertube.mesnumeriques.fr | Échappées belles - Le grand spectacle du Vercors |
+| po0.online · 公开视频 | po0.online | Auksinis berniukas S02E67 |
+| peertube.dngr.us · 公开视频 | peertube.dngr.us | White Noise - 12 Hours (Black Screen) |
+| peertube.galasmayren.com · 公开视频 | peertube.galasmayren.com | Bluey Won't Tell Dad Where Bingo Is! 🤣 &#124; Minisode |
+| video.fassberg.app · 公开视频 | video.fassberg.app | Lichterfahrt 2025 in Müden (Örtze) |
+| diode.zone · 公开视频 | diode.zone | Bye YouTube, Hello PeerTube 📺 (no ads, |
+| ms.nf · 公开视频 | ms.nf | Wie wir lernen, andere Menschen zu ertragen |
+| ikunzy.vip | ikunzy.vip | 西游记 |
+| peertube.pcservice46.fr · 公开视频 | peertube.pcservice46.fr | Ah, Netscape 5.0 en 1998 :) |
+| peertube.lagbag.com · 公开视频 | peertube.lagbag.com | WHY Porn Changes the Brain &#124; Science of NoFap [SFW] |
+| creemoseducacioninclusiva.uma.es · 公开视频 | creemoseducacioninclusiva.uma.es | Trailer documental Quererla es Crearla |
+| 新极品 | jipinvip1.com | 夫妻 |
+| 森林资源 | senlinzy2.com | 夫妻 |
+| 大地资源 | dadiapi.com | 夫妻 |
+
+### 新增漫画（100 条）
+
+| 站点 | 域名 | 搜索词 |
+|---|---|---|
+| 快看漫画 · 原生免费章节 | kuaikanmanhua.com | 快把我哥带走 |
+| 咚漫 | m.dongmanmanhua.cn | 一人之下 |
+| SNAFU · 独立漫画目录 | snafu-comics.com | Sugar Bits |
+| Dinosaur Comics · publisher archive | qwantz.com | optional math test |
+| Buttersafe · publisher archive | buttersafe.com | Horse Cube |
+| Pepper&amp;Carrot · native catalog | peppercarrot.com | Potion of Flight |
+| Existential Comics · official archive | existentialcomics.com | The Machine |
+| xkcd · native catalog | xkcd.com | Barrel |
+| Girl Genius · bounded storyline traversal | girlgeniusonline.com | The Streets of Beetleburg |
+| exocomics · 短篇漫画 | exocomics.com | 774 |
+| Saffron | saffron.webcomic.ws | Saffron |
+| Dark Paradise | darkparadise.the-comic.org | Paradise |
+| HawkandFlo Adventures! | hawkandfloadventures.the-comic.org | HawkandFlo |
+| The Sword Interval | swordinterval.thecomicseries.com | Interval |
+| Devils Moon | devilsmoon.cfw.me | Devils |
+| +1 | plus-one.thecomicseries.com | 1 |
+| Captain Gold and the Robotrons | robotrons.thecomicseries.com | Robotrons |
+| Forest Reckoning | forestreckoning.thecomicseries.com | Reckoning |
+| Sacrimony | sacrimony.thecomicseries.com | Sacrimony |
+| Seeking Salvation | seekingsalvation.thecomicseries.com | Salvation |
+| Wilde Life | wildelifecomic.com | Wilde |
+| The Emergency Coven | emergencycoven.thecomicseries.com | Emergency |
+| WONDERPUNCH! | wonderpunch.the-comic.org | WONDERPUNCH |
+| Nervvy Nelly's New Gig | nervvynelly.the-comic.org | Nervvy |
+| Kristal Cosmic | kristal-cosmic.thecomicseries.com | Kristal |
+| The Under | theunder.thecomicseries.com | Under |
+| Adventure Club | adventureclub.thecomicseries.com | Adventure |
+| King Fish of the Charles | kingfishofthecharles.thecomicseries.com | Charles |
+| Legends of Candralar | legendsofcandralar.thecomicseries.com | Candralar |
+| Theia Mania | theiamania.thecomicseries.com | Theia |
+| Crimson Knights | crimsonknights.thecomicseries.com | Crimson |
+| First Song | firstsong.the-comic.org | First |
+| stickycomics.com | stickycomics.com | Bacation |
+| Bog Man | bogman.thecomicseries.com | Bog |
+| Home | home-comic.thecomicseries.com | Home |
+| DOGHOUSE | thedoghousediaries.com | DOGHOUSE |
+| Sister Claire | sisterclaire.com | Sister |
+| Alien Heart | alienheart.cfw.me | Alien |
+| Untrammeled | untrammeled.thecomicseries.com | Untrammeled |
+| Aether: Earth and Sun | aether.cfw.me | Aether |
+| Loud Era | loudera.webcomic.ws | Loud |
+| Kingdom of Cats | kingdomofcats.thecomicseries.com | Kingdom |
+| Gnosis | gnosis.thecomicseries.com | Gnosis |
+| Mildreth of the Night | mildreth.thecomicseries.com | Mildreth |
+| Bad Company | badcompany.thecomicseries.com | Company |
+| optipess.com | optipess.com | Bug Eradication |
+| Tusk | thelandoftusk.thecomicseries.com | Tusk |
+| Word is the Bird | wordisthebird.thecomicseries.com | Word |
+| Tails from the Wasteland | tailsfromthewasteland.thecomicseries.com | Wasteland |
+| hijinksensue.com | hijinksensue.com | People With Idiot Cat Brains: A Bug |
+| Owl People | owl-people.thecomicseries.com | People |
+| Busty Solar | bustysolar.thecomicseries.com | Busty |
+| GRIND | grind.thecomicseries.com | GRIND |
+| KICKS | kicks.thecomicseries.com | KICKS |
+| Trixie Slaughteraxe for President | trixie.thecomicseries.com | Slaughteraxe |
+| Bananas | itsbananas.thecomicseries.com | Bananas |
+| A-Ville | a-ville.thecomicseries.com | Ville |
+| Descent Through Wonderland | descent-through-wonderland.cfw.me | Wonderland |
+| Sever &amp; Pierce | severandpierce.thecomicseries.com | Pierce |
+| sexylosers · 短篇漫画 | sexylosers.com | Sexy Guests |
+| Dragons and Silk | dragonsandsilk.thecomicseries.com | Dragons |
+| CHROME FETUS COMIX | chromefetus.thecomicseries.com | CHROME |
+| Sleight of Hand | sleightofhand.cfw.me | Sleight |
+| Alfie · Buttsmithy 原创成人漫画 | buttsmithy.com | Alfie |
+| A Day in Hillsburg | hillsburg.thecomicseries.com | Hillsburg |
+| darcomic · 短篇漫画 | darcomic.com | What the Fuck am I Doi |
+| Trans Lesbian Ego Death | dykemaxxing.webcomic.ws | Lesbian |
+| Neo Automisia | neo-a.the-comic.org | Automisia |
+| Go Get a Roomie! | gogetaroomie.com | Roomie |
+| Idyllic Island | idyllicisland.thecomicseries.com | Idyllic |
+| David: A Webcomic | david-a.webcomic.ws | Webcomic |
+| blind/side | blindside.the-comic.org | blind |
+| Datachasers | datachasers.thecomicseries.com | Datachasers |
+| Where the Heart Is | wthicomic.webcomic.ws | Where |
+| Stanton Creek | stantoncreek.thecomicseries.com | Stanton |
+| Tiger Wrestling | anybodythere.thecomicseries.com | Wrestling |
+| Nightshade the merry widow | lorddarke.thecomicseries.com | Nightshade |
+| Cargo | cargo.thecomicseries.com | Cargo |
+| Girls With Slingshots | girlswithslingshots.com | Slingshots |
+| Aethernaut | aethernaut.thecomicseries.com | Aethernaut |
+| Vanilla Mizrahi | vanillamizrahi.cfw.me | Vanilla |
+| Turn Back the Sun | tbts.thecomicseries.com | Turn |
+| Plague | plague-remastered.thecomicseries.com | Plague |
+| Tripping Over You | trippingoveryou.com | Tripping |
+| Minimal | minimal.thecomicseries.com | Minimal |
+| Ignition Zero | ignitionzero.thecomicseries.com | Ignition |
+| Marble Gate Dungeon - The Comic Series | marblegate.webcomic.ws | Dungeon |
+| Luna Star | lunastar.thecomicseries.com | Luna |
+| Forlorn Hope | forlornhope.thecomicseries.com | Forlorn |
+| Ariane Eldar's personal place | arianeeldar.thecomicseries.com | personal |
+| THE GLOAMING | gloaming.webcomic.ws | GLOAMING |
+| Sandbox Drama | sandboxdrama.thecomicseries.com | Sandbox |
+| Taxipsychy | taxipsychy.thecomicseries.com | Taxipsychy |
+| The Alchemists Collective | alchemistscollective.thecomicseries.com | Alchemists |
+| Game Warped | gamewarped.the-comic.org | Warped |
+| oglaf · 短篇漫画 | oglaf.com | society |
+| Raining Knives | je-re-my.thecomicseries.com | Raining |
+| Promised Memories | promisedmemories.thecomicseries.com | Promised |
+| Now Hiring | nowhiring.cfw.me | Hiring |
+| Godcleaver | godcleaver.thecomicseries.com | Godcleaver |
+
+### 新增小说（100 条）
+
+| 站点 | 域名 | 搜索词 |
+|---|---|---|
+| 青空文庫 · 夏目漱石 | aozora.gr.jp | 夢十夜 |
+| Hans Christian Andersen Centre · English tales | andersen.sdu.dk | The Little Match Girl |
+| 看书网  | kanshuw.com | 斗罗大陆 |
+| 顶点小说 | dingdian.com | 斗罗大陆 |
+| 笔趣阁 | m.biquge.one | 斗罗大陆 |
+| 🎃笔趣阁🎃#67 | biquges123.com | 斗罗大陆 |
+| 🍉 乡土小说 | xiangtxsw.com | 斗罗大陆 |
+| 🎃笔趣阁🎃#29 | biqg8.com | 斗罗大陆 |
+| 五二书库 | po5.net | 斗罗大陆 |
+| 🎃笔趣阁🎃#3 | biquge.cc | 斗罗大陆 |
+| 小说阅读网 | readnovel.com | 斗罗大陆 |
+| 豆花文学 | douhuawenxue.com | 斗罗大陆 |
+| 笔趣阁#50 | biquge7.xyz | 斗罗大陆 |
+| 笔趣阁 | biquge5200.cc | 斗罗大陆 |
+| 耽美7 | m.xyuzhaiwu7.com | 斗罗大陆 |
+| 潇湘书院 · 全站搜索 | xxsy.net | 恰似寒光遇骄阳 |
+| 逐浪小说 | zhulang.com | 传国功匠 |
+| 晋江 · 墨香铜臭作品内检索 | jjwxc.net | 天官赐福 |
+| 逐浪小说 | m.zhulang.com | 传国功匠 |
+| UU看書 · uukanshu.cc | uukanshu.cc | 封總，太太想跟你離婚很久了 |
+| 言情小说 · yqxs.com | yqxs.com | 正妻夜逃 |
+| 笔趣阁 · biquge.xin | biquge.xin | 重生大明之开启现代化攻略 |
+| 新笔趣阁 · xbshu.com | xbshu.com | 重生迷醉香江 |
+| 努努书坊 · kanunu8.com | kanunu8.com | 在暴雪时分 |
+| 17k小说网 · 17kxs.com | 17kxs.com | 大领导的小妻子 |
+| 书趣谷 · shuqugu.org | shuqugu.org | 被女帝离婚后，我分走百万倍修为 |
+| 6K小說網 · 6ksu.app | 6ksu.app | 作品 |
+| 思兔閱讀 · sto9.com | sto9.com | 封總，太太想跟你離婚很久了 雲中覓 |
+| 笔趣阁 · bqquge.org | bqquge.org | 都重生了谁考公务员啊 |
+| 笔趣阁 · biquge345.com | biquge345.com | 《斗罗大陆5重生唐三》 |
+| 笔趣阁笔趣阁 · biquge.tw | biquge.tw | 假戏不真做，总裁请绕道 |
+| 顶点小说网 · xs222.com | xs222.com | 掀桌分家！带妻女进山顿顿吃肉 |
+| 看的书 | rourouwu18.com | 爱情 |
+| 🚬 御宅屋 | m.xyuzhaiwu5.com | 爱情 |
+| 十八书屋 | shibashuwu.net | 爱情 |
+| 新御书屋🎃#3 | yushuwx.com | 爱情 |
+|  新御书屋 | m.u9mm.com | 爱情 |
+| wap.epo18.com · 小说 | wap.epo18.com | 爱情 |
+| 新御书屋 | m.yy228.com | 爱情 |
+|  新御宅屋 | m.xyuzhaiwu.xyz | 爱情 |
+| PO18文学🎃#8 | po18e.vip | 爱情 |
+| 新御书屋club | m.yushuwu.club | 爱情 |
+| 新御宅屋 | mm.xyuzhaiwu.xyz | 爱情 |
+| 新御书屋 | m.yy.com | 爱情 |
+| 🚬 肉肉屋 | m.rourouwu10.com | 爱情 |
+| 🔰 肉书屋 | m.roushuwu.com | 爱情 |
+| 海棠书屋 | haitangshuwu.vip | 爱情 |
+| PO文屋 · po18n.com | po18n.com | 重生之景似前程 |
+| PO18文学 · po18k.com | po18k.com | 重生之宠溺契约 |
+| 18文学 · po18.in | po18.in | 倦鸟（婚后 H） |
+| 免费小说 · po18mt.com | po18mt.com | 神秘未婚夫，别玩火！ |
+| 成人文学 · m.dybz123.com | m.dybz123.com | 失控占有：偏执总裁诱她入局 |
+| PO18脸红心跳 · lascxh.com | lascxh.com | 御姐霸爱之包养GL_猫总裁【完结】 |
+| 海棠书屋 · m.feiwen5.com | m.feiwen5.com | 重生成虫族母巢，我好爽 |
+| SensualRead · 原创成人短篇 | sensualread.com | The Witch Who Loved the Storm |
+| 肉文屋 · rouwenwu.com | rouwenwu.com | 女娲的离婚日常 |
+| Tiffany Reisz · 成人短篇 | tiffanyreisz.com | assistant |
+| 海棠文学手机阅读 · m.haitangwx.com | m.haitangwx.com | 天生尤物【快穿】高H |
+| 御书屋 · m.3322t.com | m.3322t.com | 自蹈覆辙 （1v2 重生） |
+| Scripto Amorus · 成人短篇 | scriptoamorus.com | Rival |
+| 海棠书屋 · haitangshuwu.net | haitangshuwu.net | 重生成昏君 完结... |
+| PO文学 · po18cc.com | po18cc.com | 薄少的二婚罪妻 |
+| 海棠书屋 · m.haitang4.com | m.haitang4.com | 穿成男主的炮灰前妻（1v1 H） 华阙阙 |
+| 新御宅屋 · po18mx.com | po18mx.com | 臣妻（1V1，H） |
+| PO18全本 · po18m.com | po18m.com | 摄政王的白月光她重生了 |
+| 肉文屋 · po18wen.vip | po18wen.vip | 星际重生之月老系统 |
+| 海棠文学 · haitangwenxue.com | haitangwenxue.com | 自蹈覆辙 （1v2 重生） |
+| 海棠文学 · htwenxe.com | htwenxe.com | 与你的爱情热映 |
+| PO18全书 · po18sf.com | po18sf.com | 傅少的隐婚甜妻 |
+| 肉书屋手机阅读 · m.eyushuwu.com | m.eyushuwu.com | 我想操你（各种花式操弄，高H） |
+| 御宅屋 · yuzhai.life | yuzhai.life | 前世不知老公好，作精重生要抱抱 |
+| 新御书屋 · po18rr.com | po18rr.com | 某医生的丧尸投喂日记 |
+| PO18小说网 · po18xsw.com | po18xsw.com | 隐婚老公，晚上见！ |
+| 明智屋 | mingzw.net | 斗罗大陆 |
+| 涩涩小说 | sesebooks.com | 斗罗大陆 |
+| 全本同人 | qbtr.cc | 斗罗大陆 |
+| 无奈书库 | 52shuku123.org | 斗罗大陆 |
+| 言情小说 | yqk.net | 西游记 |
+| 🎃18文学🎃 | gb84.com | 斗罗大陆 |
+| ESJ Zone@zone | esjzone.one | 斗罗大陆 |
+| 飄天文學 · piaotian.cc | piaotian.cc | 穿成霸總的惡毒前妻[穿書] |
+| PO18文学 | m.po18wen.xyz | 爱情 |
+| 去读书啊 | qudushu.org | 斗罗大陆 |
+| 爱下文学 | aixiawx.com | 斗罗大陆 |
+| 七七读书 | shuku.net | 斗罗大陆 |
+|  八块小说 | 8kbook.com | 斗罗大陆 |
+| 夜天连看🎃 | yetianlian.la | 斗罗大陆 |
+| ⭐ 顶点小说 | 23us.tw | 斗罗大陆 |
+| ❤️言情小说 | xianqihaotianmi.org | 斗罗大陆 |
+| 空白小说 | swsk.org | 斗罗大陆 |
+| 顶点小说⑤ | 23uswx.la | 斗罗大陆 |
+| 🎃七七读书🎃 | dushu.com | 斗罗大陆 |
+| 太子爷小说网 | tzy2.com | 斗罗大陆 |
+| 快眼看书 | booksky.cc | 斗罗大陆 |
+| 🎉顶点小说㉑ | x23us.us | 斗罗大陆 |
+| 快眼看书 | xbotaodz.com | 斗罗大陆 |
+| 🎃笔趣阁🎃#3 | m.abcbiquge.com | 斗罗大陆 |
+| 夜天连看 | yetianlian.cc | 斗罗大陆 |
+| 🎃笔趣阁🎃#12 | qbiqus.com | 斗罗大陆 |
+| 妙笔阁 | miaobige.cc | 斗罗大陆 |
